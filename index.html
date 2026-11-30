@@ -524,7 +524,7 @@ function openAdminView(){document.body.classList.add("adminview");dash();window.
 function closeAdminView(){document.body.classList.remove("adminview")}
 $("#adback").onclick=closeAdminView;$("#mnd").onclick=()=>{$("#mnp").classList.remove("open");openAdminView()};
 /* ---------- edit mode ---------- */
-const COPY_DEF={brand:"Shadow Store",eyebrow:"Collection 01 \u00b7 Winter 2026",hero1:"Wear",hero2:"the night.",herop:"Heavyweight fabrics, boxy cuts, essential colors.",shoph:"Essentials, elevated.",shopp:"Oversized hoodies, sweatshirts and sweatpants in essential colors.",ctag:"Orders",ch:"Order on WhatsApp.",cp:"Send the piece and your size. We reply to confirm.",cname:"Shadow Store",footnote:"Prices in EGP.",wa:"201150252142"};
+const COPY_DEF={brand:"Shadow Store",eyebrow:"Collection 01 \u00b7 Winter 2026",hero1:"Wear",hero2:"the night.",herop:"Heavyweight fabrics, boxy cuts, essential colors.",shoph:"Essentials, elevated.",shopp:"Oversized hoodies, sweatshirts and sweatpants in essential colors.",ctag:"Orders",ch:"Order on WhatsApp.",cp:"Send the piece and your size. We reply to confirm. Delivery is EGP 100.",cname:"Shadow Store",footnote:"Prices in EGP. Delivery is EGP 100.",wa:"201150252142"};
 let SITE=Object.assign({},COPY_DEF);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const waDigits=()=>String(SITE.wa||"").replace(/[^\d]/g,"");

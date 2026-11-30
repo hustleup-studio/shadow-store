@@ -467,7 +467,7 @@ const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;"
 const waDigits=()=>String(SITE.wa||"").replace(/[^\d]/g,"");
 function applyCopy(){$$("[data-copy]").forEach(e=>{const k=e.dataset.copy;if(SITE[k])e.textContent=SITE[k]});
 const n=waDigits(),b=$("#wabtn");if(b){b.style.display=n?"":"none";b.href=n?"https://wa.me/"+n:"#"}
-const w=$("#wanum");if(w)w.textContent=n?"+"+n:"No number set yet. Add one in Edit \u2192 Text & contact.";
+const w=$("#wanum");if(w)w.textContent=n?"+"+n:(isAdm?"No number set yet. Add one in Edit \u2192 Text & contact.":"Ordering by message opens soon.");
 document.title=(SITE.brand||"SHADOW")+" \u2014 "+(SITE.hero2||"")}
 const PH="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="#16161e"/><text x="200" y="258" fill="#4b4b5e" font-family="sans-serif" font-size="17" text-anchor="middle">No photo</text></svg>');
 function imgSrc(p){const v=p&&p.img;if(!v)return PH;return /^data:|^https?:/.test(v)?v:(IM[v]||PH)}

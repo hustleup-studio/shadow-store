@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHADOW — Wear the night</title>
-<meta name="description" content="Shadow: dark streetwear in black, charcoal and olive, shown in a 3D showroom.">
+<meta name="description" content="Shadow: dark streetwear in black, charcoal and olive, oversized fits and full outfits.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -497,7 +497,7 @@ if(!list.length){out.innerHTML='<p class="tkn">No update yet for this number. If
 const steps=["pending","preparing","shipped","done"];
 out.innerHTML=list.map(o=>{const idx=steps.indexOf(o.s);return '<div class="tko"><div class="tkh"><b>Order #'+o.i+'</b><span>'+esc(o.d||"")+'</span></div><div class="tki">'+esc(o.t||"")+'</div>'+(o.e&&o.s!="done"&&o.s!="cancelled"?'<div class="tke">'+esc(o.e)+'</div>':"")+(o.s=="cancelled"?'<div class="tks bad">Cancelled</div>':'<div class="tkp">'+steps.map((x,n)=>'<span class="'+(n<=idx?"on":"")+'">'+CL[x]+'</span>').join("")+'</div>')+'</div>'}).join("")}catch(e){out.innerHTML='<p class="tkn">Could not check right now. Try again.</p>'}}
 $("#tkb").onclick=trackLookup;$("#tkp").onkeydown=e=>e.key=="Enter"&&trackLookup();
-async function publishTrack(){if(!isAdm||!ORDS)return;const g={};for(const o of ORDS){const k=await phKey(o.phone);const st0=OMAP[o.status]||o.status||"pending";(g[k]=g[k]||[]).push({i:o.id,s:OSTAT.includes(st0)?st0:"pending",d:o.created_at?new Date(o.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"",t:(o.items||[]).map(i=>(+i.q||1)+"× "+(i.n||i.name||"")).join(", "),e:ETA[o.id]||""})}
+async function publishTrack(){if(!isAdm||!ORDS)return;const g={};for(const o of ORDS){const k=await phKey(o.phone);const st0=OMAP[o.status]||o.status||"pending";(g[k]=g[k]||[]).push({i:o.id,s:OSTAT.includes(st0)?st0:"pending",d:o.created_at?new Date(o.created_at).toLocaleDateString("en-GB",{day:"numeric",month:"short"}):"",e:ETA[o.id]||""})}
 if(JSON.stringify(g)!==JSON.stringify(TRACK)||DBV!=3){TRACK=g;DBV=3;await persist()}}
 function renderStats(){const boxes=$$(".statbox");if(!boxes.length)return;const j=(ORDS||[]).filter(o=>!TESTO.includes(o.id));
 if(!j.length){boxes.forEach(b=>b.innerHTML='<p style="color:var(--mut)">No real orders yet.</p>');return}

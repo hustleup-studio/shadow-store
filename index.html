@@ -166,6 +166,97 @@ input:focus,textarea:focus,select:focus{outline:none;border-color:var(--acc);box
 ::-webkit-scrollbar{width:10px;height:10px}
 ::-webkit-scrollbar-thumb{background:color-mix(in srgb,var(--fg) 16%,transparent);border-radius:99px}
 ::-webkit-scrollbar-track{background:transparent}
+
+/* ============ redesign v8 ============ */
+:root{--r:22px;--pad:clamp(18px,4vw,26px)}
+body{font-size:16.5px;line-height:1.62;-webkit-font-smoothing:antialiased}
+.wrap{max-width:1280px;padding:0 clamp(18px,4vw,32px)}
+section{padding:clamp(72px,9vw,128px) 0;position:relative;counter-increment:sec}
+body{counter-reset:sec}
+section + section{border-top:1px solid var(--line)}
+/* nav */
+nav{border-bottom:1px solid var(--line);background:color-mix(in srgb,var(--bg) 72%,transparent)}
+nav .wrap{height:66px}
+.logo{font-size:19px;letter-spacing:.42em;font-weight:600}
+.links{gap:30px;font-size:13px;letter-spacing:.06em;text-transform:uppercase}
+.ib{height:40px;border-radius:999px;font-size:13px;letter-spacing:.02em}
+/* hero */
+.hero{min-height:96vh;background:var(--bg)}
+.hero:after{background:linear-gradient(90deg,var(--bg) 6%,color-mix(in srgb,var(--bg) 62%,transparent) 46%,transparent 78%),linear-gradient(0deg,var(--bg) 0,transparent 26%)}
+.hero img.bg{opacity:.92;filter:saturate(.95) contrast(1.03)}
+.hero .wrap{padding-top:120px}
+.eyebrow{font-size:11px;letter-spacing:.36em}
+.hero h1{font-size:clamp(52px,10.5vw,148px);line-height:.88;letter-spacing:-.045em;margin:22px 0 26px}
+.hero p{font-size:clamp(15px,1.6vw,18px);max-width:46ch;color:color-mix(in srgb,var(--fg) 78%,transparent);line-height:1.7}
+.hero .cta{gap:14px;margin-top:34px}
+.scroll{width:24px;height:40px;opacity:.75}
+/* section heads */
+.sh{align-items:flex-end;padding-bottom:clamp(18px,2.6vw,26px);border-bottom:1px solid var(--line);margin-bottom:clamp(30px,4.4vw,54px);position:relative}
+.sh:before{content:"0" counter(sec);position:absolute;left:0;top:-34px;font-family:"Space Grotesk",sans-serif;font-size:12px;letter-spacing:.34em;color:var(--acc);opacity:.85}
+.sh h2{font-size:clamp(34px,5.2vw,62px);line-height:1.02;letter-spacing:-.038em}
+.sh p{font-size:15.5px;line-height:1.7;max-width:46ch}
+.tag{font-size:10.5px;letter-spacing:.3em;text-transform:uppercase;color:var(--mut)}
+/* marquee */
+.mq{padding:18px 0;background:transparent;border-block:1px solid var(--line)}
+.mq div{font-size:13px;letter-spacing:.42em;opacity:.85}
+/* shop */
+.filters{gap:10px;margin-bottom:clamp(22px,3vw,34px)}
+.chip{border-radius:999px;font-size:13px;letter-spacing:.03em;padding:9px 18px}
+.grid{gap:clamp(14px,2.4vw,28px)}
+.pimg{border-radius:var(--r)}
+.pi{padding:16px 2px 0}
+.pi b{font-size:15.5px;letter-spacing:-.01em}
+.pi small{font-size:12px;letter-spacing:.06em;text-transform:uppercase;margin-top:3px;opacity:.8}
+.pi .pr{font-size:15.5px}
+.pimg .qa{height:44px;font-size:13px;letter-spacing:.04em;text-transform:uppercase}
+.badge{font-size:10px;letter-spacing:.2em;padding:6px 12px}
+.addc{border-radius:var(--r);border:1px dashed var(--line);transition:.25s}
+.addc:hover{border-color:var(--acc);background:color-mix(in srgb,var(--acc) 8%,transparent)}
+/* showroom + lookbook */
+.show{background:radial-gradient(ellipse at 50% 20%,color-mix(in srgb,var(--acc2) 26%,transparent),transparent 68%),var(--bg2)}
+.sr{gap:clamp(22px,3vw,40px)}
+#c3{border-radius:var(--r);overflow:hidden;border:1px solid var(--line);box-shadow:0 30px 70px rgba(0,0,0,.45)}
+.lookp{border-radius:var(--r);padding:clamp(20px,3vw,30px)}
+.lookp h3{font-size:clamp(24px,3vw,34px);letter-spacing:-.03em}
+.lb{gap:clamp(12px,2vw,20px)}
+.lb > *{border-radius:var(--r);overflow:hidden}
+/* dashboard */
+.dash{background:var(--bg2)}
+.k{border-radius:18px}
+.pn{border-radius:var(--r);padding:clamp(18px,3vw,26px)}
+/* contact */
+.wacard{border-radius:var(--r);padding:clamp(24px,4vw,40px);gap:22px;background:linear-gradient(160deg,color-mix(in srgb,var(--acc2) 16%,var(--card)),var(--card))}
+/* footer */
+footer{padding:clamp(56px,7vw,90px) 0 34px;font-size:13.5px}
+footer .wrap{gap:26px;align-items:flex-start}
+footer .logo{font-size:clamp(34px,7vw,84px);letter-spacing:.14em;opacity:.16;line-height:1;margin-bottom:6px}
+footer a{color:var(--mut);text-decoration:none;transition:color .2s}
+footer a:hover{color:var(--fg)}
+/* buttons */
+.btn{letter-spacing:.02em;font-weight:500}
+.btn.pri{background:linear-gradient(120deg,var(--acc),var(--acc2))}
+/* mobile */
+@media(max-width:900px){
+  section{padding:clamp(56px,11vw,84px) 0}
+  .hero{min-height:88vh}
+  .hero .wrap{padding-top:104px}
+  .sh:before{top:-26px;font-size:10.5px}
+  .sh h2{font-size:clamp(30px,8.4vw,46px)}
+  .sr{gap:20px}
+}
+@media(max-width:600px){
+  body{font-size:16px}
+  .hero h1{font-size:clamp(44px,13vw,72px);letter-spacing:-.04em}
+  .hero p{font-size:15px}
+  .grid{gap:12px}
+  .pi{padding:12px 2px 0}
+  .pi b{font-size:14px}
+  .pi small{font-size:10.5px}
+  .pi .pr{font-size:14px}
+  nav .wrap{height:60px}
+  .logo{font-size:16px;letter-spacing:.3em}
+  footer .wrap{flex-direction:column;gap:18px}
+}
 </style></head><body>
 <nav><div class="wrap"><a class="logo" href="#top" style="color:inherit;text-decoration:none"><span data-copy="brand">SHADOW</span><i>.</i></a>
 <div class="links"><a href="#shop">Shop</a><a href="#showroom">3D Showroom</a><a href="#lookbook">AI Lookbook</a><a href="#dashboard">Dashboard</a></div>

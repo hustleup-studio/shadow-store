@@ -422,6 +422,7 @@ nav .logo{position:absolute;left:50%;transform:translateX(-50%)}
 <div class="em" id="em"></div>
 
 <script type="module">
+window.addEventListener("error",e=>{const d=document.createElement("div");d.id="jserr";d.setAttribute("data-err",(e.message||"")+" @"+e.lineno+":"+e.colno);document.documentElement.appendChild(d)});
 const IM={};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
 const ST=(k,d)=>{try{const v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},SV=(k,v)=>{try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}};

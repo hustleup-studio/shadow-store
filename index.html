@@ -486,6 +486,15 @@ m.innerHTML=`<div class="card"><h3>Text &amp; contact</h3><p style="color:var(--
 m.classList.add("open");const close=()=>m.classList.remove("open");m.onclick=e=>{if(e.target===m)close()};
 $("#ccl").onclick=close;
 $("#csv").onclick=async()=>{F.forEach(([k])=>{SITE[k]=$("#cf-"+k).value.trim()});SITE.wa=SITE.wa.replace(/[^\d]/g,"");applyCopy();await saveAll();dash();close();toast("Text saved")}}
+$("#eb").onclick=()=>setEdit(!editing);
+$("#ebtn").onclick=()=>setEdit(false);
+$("#eset").onclick=openSettings;
+$("#epub").onclick=()=>{if(admin&&isAdm){saveAll().then(()=>{toast("Published for everyone");dash()})}else openAdmin()};
+(async()=>{applyCopy();if(LOCAL_DRAFT){items=LD;shop();renderCart();lookPanel()}else{await loadStore()}if(sess){await checkAdmin();if(isAdm)admin=true}dash();setEStatus()})();
+shop();renderCart();lookPanel();lookbook();
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
+$$(".rv").forEach(e=>io.observe(e));
+$$(".links a").forEach(a=>a.onclick=ev=>{});
 /* three.js */
 try{const T=await import("three");
 const THREE=T;const SP=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.4,"rgba(255,255,255,.5)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();

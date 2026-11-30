@@ -257,6 +257,10 @@ footer a:hover{color:var(--fg)}
   .logo{font-size:16px;letter-spacing:.3em}
   footer .wrap{flex-direction:column;gap:18px}
 }
+#adx{position:fixed;left:12px;bottom:12px;z-index:130;width:34px;height:34px;border-radius:50%;border:1px solid var(--line);background:color-mix(in srgb,var(--bg) 70%,transparent);color:var(--mut);font-size:16px;line-height:1;display:flex;align-items:center;justify-content:center;opacity:.45;transition:.2s;backdrop-filter:blur(8px)}
+#adx:hover{opacity:1;color:var(--fg);border-color:var(--acc)}
+body.editing #adx{bottom:104px}
+@media(max-width:600px){body.editing #adx{bottom:96px}}
 </style></head><body>
 <nav><div class="wrap"><a class="logo" href="#top" style="color:inherit;text-decoration:none"><span data-copy="brand">SHADOW</span><i>.</i></a>
 <div class="links"><a href="#shop">Shop</a><a href="#showroom">3D Showroom</a><a href="#lookbook">AI Lookbook</a><a href="#dashboard">Dashboard</a></div>
@@ -285,6 +289,7 @@ footer a:hover{color:var(--fg)}
 <div class="modal" id="md"></div>
 <aside class="drawer" id="dr"><div class="dh"><h3>Your bag</h3><button class="ib" data-close>Close</button></div><div class="db" id="di"></div><div class="df"><div class="row"><span>Total</span><b class="num" id="dt">$0</b></div><button class="btn pri" style="width:100%;justify-content:center" id="co">Checkout</button><button class="btn" style="width:100%;justify-content:center;margin-top:8px" id="cs">Order on site</button></div></aside>
 <div class="toast" id="ts"></div>
+<button id="adx" aria-label="Store admin" title="Store admin">⋯</button>
 <div class="ebar" id="ebar"><span class="st" id="est"></span><button class="btn" id="eset">Text &amp; contact</button><button class="btn" id="epub" style="display:none">Publish</button><button class="btn pri" id="ebtn">Done</button></div>
 <div class="em" id="em"></div>
 
@@ -338,6 +343,13 @@ $("#co").onclick=()=>{const n=waDigits();if(!n){toast("Demo store: checkout is t
 const lines=cart.map(c=>{const p=P(c.id);return p?"- "+p.name+" ("+c.size+") x"+c.q:""}).filter(Boolean).join("\n");
 const t="Hi "+(SITE.cname||"")+", I'd like to order:\n"+lines+"\nTotal: "+money(cart.reduce((a,c)=>a+(P(c.id)?P(c.id).price:0)*c.q,0));
 window.open("https://wa.me/"+n+"?text="+encodeURIComponent(t),"_blank")};
+function openAdmin(){const m=$("#em");m.innerHTML='<div class="card"><h3 style="font-size:24px">Admin sign in</h3><p style="color:var(--mut);font-size:14px;margin-top:4px">Use the email that was added as an admin, and your own site password.</p><label>Email</label><input id="aem" type="email" autocomplete="username"><label>Password</label><input id="apw" type="password" autocomplete="current-password"><div class="foot"><button class="btn pri" id="alg">Sign in</button><button class="btn" id="asu">Create my admin account</button><button class="btn" id="acl">Cancel</button></div><p id="ale" style="color:#f87171;font-size:13px;margin-top:10px"></p></div>';
+m.classList.add("open");const close=()=>m.classList.remove("open");m.onclick=e=>{if(e.target===m)close()};$("#acl").onclick=close;
+const msg=(t,bad)=>{$("#ale").textContent=t;$("#ale").style.color=bad?"#f87171":""};
+const run=async mode=>{const email=$("#aem").value.trim().toLowerCase(),pw=$("#apw").value;if(!email||pw.length<8){msg("Enter your email and a password of 8+ characters.",1);return}msg("Working...");
+try{const j=await authCall(mode=="in"?"token?grant_type=password":"signup",{email,password:pw});adoptSession(j.access_token?j:await authCall("token?grant_type=password",{email,password:pw}));await checkAdmin();if(isAdm){admin=true;status="";close();dash();toast("Signed in as admin")}else{saveSess(null);msg("This account is not an admin.",1)}}catch(e){msg(/not an approved|limited|Database error/i.test(e.message)?"This email is not approved. Ask an admin to add it first.":e.message,1)}};
+$("#alg").onclick=()=>run("in");$("#asu").onclick=()=>run("up");$("#apw").onkeydown=e=>e.key=="Enter"&&run("in")}
+document.addEventListener("click",e=>{if(e.target.closest("#adx"))openAdmin()});
 $("#cs").onclick=()=>{if(!cart.length){toast("Your bag is empty");return}openOrder()};
 async function loadOrders(){const box=$("#ordlist");if(!box)return;const tk=await token();if(!tk){box.textContent="Sign in to see orders.";return}
 try{const r=await fetch(SBU+"/rest/v1/orders?select=id,created_at,name,phone,address,note,items,total,status&order=created_at.desc&limit=30",{headers:H(tk)});const j=await r.json();
@@ -385,11 +397,8 @@ async function persist(){status="Saving…";const tk=await token();if(!tk){statu
 try{const r=await fetch(SBU+"/rest/v1/store?id=eq.1",{method:"PATCH",headers:H(tk,{Prefer:"return=representation"}),body:JSON.stringify({data:{items,copy:SITE},updated_at:new Date().toISOString()})});const j=await r.json();status=(r.ok&&Array.isArray(j)&&j.length)?"Saved. Everyone sees this now.":"Not saved (no permission).";}catch(e){status="Not saved: offline."}const s=$("#sv");if(s)s.textContent=status}
 /* dashboard */
 function dash(){const b=$("#dbox");
-if(!admin){b.innerHTML=`<div class="lock"><h3 style="font-size:26px">Admin sign in</h3><p style="color:var(--mut)">Sign in with your admin email to view sales and edit products.</p><input id="em" type="email" placeholder="Email" autocomplete="username"><input id="pw" type="password" placeholder="Password" autocomplete="current-password" style="margin-top:10px"><button class="btn pri" id="lg" style="width:100%;justify-content:center;margin-top:12px">Sign in</button><button class="btn" id="su" style="width:100%;justify-content:center;margin-top:8px">Create my admin account</button><p id="le" style="margin-top:12px;font-size:13px;color:var(--mut)">New admins: ask an existing admin to add your email first, then press "Create my admin account".</p></div>`;
-const msg=(t,bad)=>{$("#le").textContent=t;$("#le").style.color=bad?"#f87171":""};
-const run=async mode=>{const email=$("#em").value.trim().toLowerCase(),pw=$("#pw").value;if(!email||pw.length<8){msg("Enter your email and a password of 8+ characters.",1);return}msg("Working…");
-try{const j=await authCall(mode=="in"?"token?grant_type=password":"signup",{email,password:pw});adoptSession(j.access_token?j:await authCall("token?grant_type=password",{email,password:pw}));await checkAdmin();if(isAdm){admin=true;status="";dash()}else{saveSess(null);msg("This account is not an admin.",1)}}catch(e){msg(/not an approved|limited|Database error/i.test(e.message)?"This email is not approved. Ask an admin to add it first.":e.message,1)}};
-$("#lg").onclick=()=>run("in");$("#su").onclick=()=>run("up");$("#pw").onkeydown=e=>e.key=="Enter"&&run("in");return}
+if(!admin){b.innerHTML='<div class="lock"><h3 style="font-size:26px">Admin only</h3><p style="color:var(--mut);margin-top:6px">This area is for the store owner. Sign in with the small dots button in the bottom-left corner.</p><button class="btn pri" style="margin-top:14px" id="adopen">Admin sign in</button></div>';
+const op=document.querySelector("#adopen");if(op)op.onclick=openAdmin;return}
 const rev=[3.2,4.1,3.8,5.6,6.4,8.1,7.3],units=items.reduce((a,p)=>a+p.stock,0),val=items.reduce((a,p)=>a+p.stock*p.price,0),mx=Math.max(...rev);
 b.innerHTML=`<div class="kp"><div class="k"><small>Revenue (7d)</small><span class="num">${money(Math.round(rev.reduce((a,x)=>a+x,0)*1000))}</span></div><div class="k"><small>Products</small><span class="num">${items.length}</span></div><div class="k"><small>Units in stock</small><span class="num">${units}</span></div><div class="k"><small>Stock value</small><span class="num">${money(val)}</span></div></div>
 <div class="dg"><div><div class="pn"><h3>Products <button class="btn" style="height:38px;padding:0 16px;float:right" id="lo">Log out</button></h3>${items.map(p=>`<div class="er"><img src="${imgSrc(p)}" alt=""><input data-f="name" data-id="${p.id}" value="${p.name}"><input data-f="price" data-id="${p.id}" value="${p.price}" inputmode="numeric"><input data-f="stock" data-id="${p.id}" value="${p.stock}" inputmode="numeric"><select data-f="cat" data-id="${p.id}">${["Tops","Outerwear","Bottoms","Accessories"].map(c=>`<option ${c==p.cat?"selected":""}>${c}</option>`).join("")}</select><button class="ib xx" data-del="${p.id}">Remove</button></div>`).join("")}<div style="margin-top:14px;display:flex;gap:10px;flex-wrap:wrap"><button class="btn pri" style="height:44px" id="an">+ Add product</button><button class="btn" style="height:44px" id="rs">Reset demo data</button></div><p id="sv" style="color:var(--mut);font-size:13px;margin-top:10px">${status||"Signed in as "+(sess&&sess.email)+". Edits are saved for all visitors."}</p></div>

@@ -451,7 +451,7 @@ $("#aa").onclick=async()=>{const em=$("#ae").value.trim().toLowerCase();if(!/^\S
 $$("#dbox [data-rm]").forEach(x=>x.onclick=async()=>{const tk=await token();await fetch(SBU+"/rest/v1/admins?email=eq."+encodeURIComponent(x.dataset.rm),{method:"DELETE",headers:H(tk)});await checkAdmin();dash()})}
 /* ---------- edit mode ---------- */
 const COPY_DEF={brand:"SHADOW",eyebrow:"Collection 01 \u00b7 Winter 2026",hero1:"Wear",hero2:"the night.",herop:"Heavyweight silhouettes in black, charcoal and olive. Cut oversized, shown in a 3D showroom.",shoph:"Essentials, elevated.",shopp:"Six pieces. One palette. Cut oversized, clean lines.",ctag:"Orders",ch:"Order on WhatsApp.",cp:"Send the piece and your size. We reply to confirm.",cname:"Shadow Studio",footnote:"Demo store. Nothing is sold or charged.",wa:""};
-let SITE=Object.assign({},COPY_DEF,ST("sh_copy.v1",{})||{});
+let SITE=Object.assign({},COPY_DEF);
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const waDigits=()=>String(SITE.wa||"").replace(/[^\d]/g,"");
 function applyCopy(){$$("[data-copy]").forEach(e=>{const k=e.dataset.copy;if(SITE[k])e.textContent=SITE[k]});

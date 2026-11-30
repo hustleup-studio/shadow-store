@@ -349,7 +349,6 @@ body.adm #dashboard{display:block!important}
 <div class="ebar" id="ebar"><span class="st" id="est"></span><button class="btn" id="eset">Text &amp; contact</button><button class="btn" id="epub" style="display:none">Publish</button><button class="btn pri" id="ebtn">Done</button></div>
 <div class="em" id="em"></div>
 
-<script type="importmap">{"imports":{"three":"https://unpkg.com/three@0.160.0/build/three.module.js"}}</script>
 <script type="module">
 const IM={};
 const $=s=>document.querySelector(s),$$=s=>[...document.querySelectorAll(s)];
@@ -562,21 +561,5 @@ shop();renderCart();lookPanel();lookbook();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 $$(".rv").forEach(e=>io.observe(e));
 $$(".links a").forEach(a=>a.onclick=ev=>{});
-/* three.js */
-try{const T=await import("three");
-const THREE=T;const SP=(()=>{const c=document.createElement("canvas");c.width=c.height=64;const x=c.getContext("2d"),g=x.createRadialGradient(32,32,0,32,32,32);g.addColorStop(0,"rgba(255,255,255,1)");g.addColorStop(.4,"rgba(255,255,255,.5)");g.addColorStop(1,"rgba(255,255,255,0)");x.fillStyle=g;x.fillRect(0,0,64,64);return new THREE.CanvasTexture(c)})();
 
-/* hero particles */
-{const cv=$("#fx"),r=new THREE.WebGLRenderer({canvas:cv,alpha:true,antialias:true});r.setPixelRatio(Math.min(devicePixelRatio,2));
-const sc=new THREE.Scene(),cam=new THREE.PerspectiveCamera(60,1,.1,100);cam.position.z=6;
-const N=900,g=new THREE.BufferGeometry(),pos=new Float32Array(N*3),sp=new Float32Array(N);
-for(let i=0;i<N;i++){pos[i*3]=(Math.random()-.5)*16;pos[i*3+1]=(Math.random()-.5)*10;pos[i*3+2]=(Math.random()-.5)*8;sp[i]=.1+Math.random()*.5}
-g.setAttribute("position",new THREE.BufferAttribute(pos,3));
-const m=new THREE.PointsMaterial({color:0xb79bff,map:SP,size:.09,transparent:true,opacity:.75,depthWrite:false,blending:THREE.AdditiveBlending});
-const pts=new THREE.Points(g,m);sc.add(pts);let mx=0,my=0;
-addEventListener("pointermove",e=>{mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5});
-function rs(){const w=cv.clientWidth,h=cv.clientHeight;r.setSize(w,h,false);cam.aspect=w/h;cam.updateProjectionMatrix()}rs();addEventListener("resize",rs);
-let t=0;(function f(){requestAnimationFrame(f);t+=.004;const a=g.attributes.position.array;for(let i=0;i<N;i++){a[i*3+1]+=sp[i]*.004;if(a[i*3+1]>5)a[i*3+1]=-5}g.attributes.position.needsUpdate=true;
-pts.rotation.y=t*.4+mx*.4;pts.rotation.x=my*.2;cam.position.x+=(mx*.8-cam.position.x)*.05;cam.position.y+=(-my*.5-cam.position.y)*.05;cam.lookAt(0,0,0);r.render(sc,cam)})()}
-}catch(err){console.warn("3D unavailable",err);const c=$("#c3");void c}
 </script></body></html>

@@ -656,5 +656,5 @@ function doSearch(q){q=(q||"").trim().toLowerCase();$$("#grid .pc").forEach(c=>{
 $("#srch").onclick=()=>{const b=$("#sbox");b.classList.toggle("open");if(b.classList.contains("open")){$("#sinp").focus()}else{$("#sinp").value="";doSearch("")}};
 $("#sinp").oninput=e=>doSearch(e.target.value);
 $$("#mnp [data-go]").forEach(b=>b.onclick=()=>{$("#mnp").classList.remove("open");const g=document.querySelector(b.dataset.go);g&&g.scrollIntoView({behavior:"smooth"})});
-buildCats();setLang(LANG);
+try{buildCats();setLang(LANG)}catch(e){document.title="INITERR: "+e.message;const d=document.createElement("div");d.id="initerr";d.textContent=e.stack||e.message;document.body.appendChild(d)}
 </script></body></html>

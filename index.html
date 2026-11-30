@@ -417,7 +417,7 @@ ti.onmousemove=mv;ti.ontouchmove=mv;ti.onmouseleave=()=>ti.style.transform=""}
 function lookPanel(){const l=LOOKS[look];$("#lkt").textContent=l.n;$("#lkd").textContent=l.d+" Tap a piece to open it.";
 $("#lkl").innerHTML=l.items.map(i=>P(i)).filter(Boolean).map(p=>`<button class="lk" data-id="${p.id}"><img src="${imgSrc(p)}" alt=""><div><b>${p.name}</b><span>${money(p.price)}</span></div></button>`).join("");
 $$("#lkl .lk").forEach(b=>b.onclick=()=>openP(+b.dataset.id))}
-function lookbook(){$("#lb").innerHTML=LOOKS.map((l,i)=>`<div class="lbi rv" data-l="${i}"><img loading="lazy" src="${IM[l.img]}" alt="${l.n}"><div><small>REAL MODELS</small><br><b style="font-family:'Space Grotesk';font-size:22px">${l.n}</b><br><span style="font-size:13px;color:#ccc">${l.d}</span></div></div>`).join("");
+function lookbook(){$("#lb").innerHTML=LOOKS.map((l,i)=>`<div class="lbi rv" data-l="${i}"><img loading="lazy" src="${IM[l.img]}" alt="${l.n}"><div><small>LOOK 0${i+1}</small><br><b style="font-family:'Space Grotesk';font-size:22px">${l.n}</b><br><span style="font-size:13px;color:#ccc">${l.d}</span></div></div>`).join("");
 $$(".lbi").forEach(e=>e.onclick=()=>{look=+e.dataset.l;lookPanel();window.__sel&&window.__sel(look);document.getElementById("showroom").scrollIntoView({behavior:"smooth"})})}
 /* backend (Supabase: shared store + admin accounts) */
 const SBU="https://kzeyonhaaiaqbqratthu.supabase.co",SBK="sb_publishable_ptyQUyn9DXN_7MDvq84wmw_WQ_WoniA",OWNER="hustleup.official2000@gmail.com";

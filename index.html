@@ -1,5 +1,5 @@
 <!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>SHADOW — Wear the night</title>
-<meta name="description" content="Shadow: premium dark streetwear, shown on AI models and in a 3D showroom.">
+<meta name="description" content="Shadow: premium dark streetwear, shown on real models and in a 3D showroom.">
 <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600&family=Space+Grotesk:wght@500;600;700&display=swap" rel="stylesheet">
 <style>
@@ -279,6 +279,11 @@ body.light nav{background:color-mix(in srgb,#fff 82%,transparent);border-bottom:
 body.light .eyebrow{color:var(--acc2)}
 body.light .eyebrow:before{background:var(--acc2)}
 @media(max-width:820px){.hero-in{grid-template-columns:1fr;gap:22px}.hero-photo{order:-1;aspect-ratio:4/5}.hero{padding-top:calc(60px + 18px)}}
+
+.hero h1 span.plain{color:var(--fg);-webkit-text-fill-color:var(--fg)}
+.hero .btn:not(.pri){color:var(--fg);border-color:var(--line)}
+body.light .hero .btn:not(.pri){color:#141018;border-color:rgba(0,0,0,.16);background:#fff}
+body.light .hero .btn:not(.pri):hover{border-color:var(--acc2)}
 </style></head><body>
 <nav><div class="wrap"><a class="logo" href="#top" style="color:inherit;text-decoration:none"><span data-copy="brand">SHADOW</span><i>.</i></a>
 <div class="links"><a href="#top">Home</a><a href="#shop">Shop</a><a href="#lookbook">Lookbook</a><a href="#contact">Contact</a></div>
@@ -290,11 +295,11 @@ body.light .eyebrow:before{background:var(--acc2)}
 <section id="shop"><div class="wrap"><div class="sh rv"><div><span class="tag">The collection</span><h2 data-copy="shoph">Essentials, elevated.</h2></div><p data-copy="shopp">Six pieces. One palette. Cut oversized, built to last.</p></div>
 <div class="filters rv" id="flt"></div><div class="grid" id="grid"></div></div></section>
 
-<section class="show" id="showroom"><div class="wrap"><div class="sh rv"><div><span class="tag">Real-time 3D</span><h2>The Showroom.</h2></div><p>Drag, swipe or scroll to spin the ring of AI models. Tap a look to shop it.</p></div>
+<section class="show" id="showroom"><div class="wrap"><div class="sh rv"><div><span class="tag">Real-time 3D</span><h2>The Showroom.</h2></div><p>Drag, swipe or scroll to spin the ring of real models. Tap a look to shop it.</p></div>
 <div class="sr rv"><div id="c3"><div class="hint">DRAG TO ROTATE · TAP A MODEL</div></div>
 <div class="lookp"><span class="tag" id="lkn">Now showing</span><h3 id="lkt">Kai</h3><p class="tiny" id="lkd"></p><div id="lkl"></div></div></div></div></section>
 
-<section id="lookbook"><div class="wrap"><div class="sh rv"><div><span class="tag">AI lookbook</span><h2>Styled by AI.<br>Worn by no one.</h2></div><p>Virtual models wearing the full collection. Every look is generated, every piece is shoppable.</p></div><div class="lb" id="lb"></div></div></section>
+<section id="lookbook"><div class="wrap"><div class="sh rv"><div><span class="tag">Lookbook</span><h2>Styled by AI.<br>Worn by no one.</h2></div><p>Virtual models wearing the full collection. Every look is generated, every piece is shoppable.</p></div><div class="lb" id="lb"></div></div></section>
 
 <section class="dash" id="dashboard"><div class="wrap"><div class="sh rv"><div><span class="tag">Admin</span><h2>Dashboard.</h2></div><p>Only the store admin can see sales and edit the products.</p></div><div id="dbox"></div></div></section>
 <section id="contact"><div class="wrap"><div class="sh rv"><div><span class="tag" data-copy="ctag">Orders</span><h2 data-copy="ch">Order on WhatsApp.</h2></div><p data-copy="cp">Send the piece and your size. We confirm and ship.</p></div>
@@ -397,7 +402,7 @@ ti.onmousemove=mv;ti.ontouchmove=mv;ti.onmouseleave=()=>ti.style.transform=""}
 function lookPanel(){const l=LOOKS[look];$("#lkt").textContent=l.n;$("#lkd").textContent=l.d+" Tap a piece to open it.";
 $("#lkl").innerHTML=l.items.map(i=>P(i)).filter(Boolean).map(p=>`<button class="lk" data-id="${p.id}"><img src="${imgSrc(p)}" alt=""><div><b>${p.name}</b><span>${money(p.price)}</span></div></button>`).join("");
 $$("#lkl .lk").forEach(b=>b.onclick=()=>openP(+b.dataset.id))}
-function lookbook(){$("#lb").innerHTML=LOOKS.map((l,i)=>`<div class="lbi rv" data-l="${i}"><img loading="lazy" src="${IM[l.img]}" alt="${l.n}"><div><small>AI MODEL</small><br><b style="font-family:'Space Grotesk';font-size:22px">${l.n}</b><br><span style="font-size:13px;color:#ccc">${l.d}</span></div></div>`).join("");
+function lookbook(){$("#lb").innerHTML=LOOKS.map((l,i)=>`<div class="lbi rv" data-l="${i}"><img loading="lazy" src="${IM[l.img]}" alt="${l.n}"><div><small>REAL MODELS</small><br><b style="font-family:'Space Grotesk';font-size:22px">${l.n}</b><br><span style="font-size:13px;color:#ccc">${l.d}</span></div></div>`).join("");
 $$(".lbi").forEach(e=>e.onclick=()=>{look=+e.dataset.l;lookPanel();window.__sel&&window.__sel(look);document.getElementById("showroom").scrollIntoView({behavior:"smooth"})})}
 /* backend (Supabase: shared store + admin accounts) */
 const SBU="https://kzeyonhaaiaqbqratthu.supabase.co",SBK="sb_publishable_ptyQUyn9DXN_7MDvq84wmw_WQ_WoniA",OWNER="hustleup.official2000@gmail.com";
@@ -430,7 +435,7 @@ $("#rs").onclick=()=>{items=JSON.parse(JSON.stringify(START));after();dash()};
 $("#aa").onclick=async()=>{const em=$("#ae").value.trim().toLowerCase();if(!/^\S+@\S+\.\S+$/.test(em)){$("#am").textContent="Enter a valid email.";return}const tk=await token();const r=await fetch(SBU+"/rest/v1/admins",{method:"POST",headers:H(tk,{Prefer:"return=minimal"}),body:JSON.stringify({email:em})});if(r.ok){await checkAdmin();dash()}else{$("#am").textContent="Could not add (already an admin?)."}};
 $$("#dbox [data-rm]").forEach(x=>x.onclick=async()=>{const tk=await token();await fetch(SBU+"/rest/v1/admins?email=eq."+encodeURIComponent(x.dataset.rm),{method:"DELETE",headers:H(tk)});await checkAdmin();dash()})}
 /* ---------- edit mode ---------- */
-const COPY_DEF={brand:"SHADOW",eyebrow:"Collection 01 \u00b7 Winter 2026",hero1:"Wear",hero2:"the night.",herop:"Heavyweight silhouettes in black, charcoal and olive. Designed in the dark, shown on AI models and in a live 3D showroom.",shoph:"Essentials, elevated.",shopp:"Six pieces. One palette. Cut oversized, built to last.",ctag:"Orders",ch:"Order on WhatsApp.",cp:"Send the piece and your size. We confirm and ship.",cname:"Shadow Studio",footnote:"Demo store. Nothing is sold or charged.",wa:""};
+const COPY_DEF={brand:"SHADOW",eyebrow:"Collection 01 \u00b7 Winter 2026",hero1:"Wear",hero2:"the night.",herop:"Heavyweight silhouettes in black, charcoal and olive. Cut oversized, shot on real models, shown in a live 3D showroom.",shoph:"Essentials, elevated.",shopp:"Six pieces. One palette. Cut oversized, built to last.",ctag:"Orders",ch:"Order on WhatsApp.",cp:"Send the piece and your size. We confirm and ship.",cname:"Shadow Studio",footnote:"Demo store. Nothing is sold or charged.",wa:""};
 let SITE=Object.assign({},COPY_DEF,ST("sh_copy.v1",{})||{});
 const esc=s=>String(s==null?"":s).replace(/[&<>"']/g,c=>({"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;","'":"&#39;"}[c]));
 const waDigits=()=>String(SITE.wa||"").replace(/[^\d]/g,"");

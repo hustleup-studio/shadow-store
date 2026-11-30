@@ -442,7 +442,7 @@ $("#di").onclick=e=>{const m=e.target.closest("[data-m]"),p=e.target.closest("[d
 function ov(on){$("#ov").classList.toggle("open",on)}
 function openCart(){$("#dr").classList.add("open");ov(true)}
 function closeAll(){$("#dr").classList.remove("open");$("#md").classList.remove("open");ov(false)}
-$("#bnbag").onclick=openCart;setTimeout(()=>{const _bnwa=$("#bnwa");if(_bnwa){const n=waDigits();if(n)_bnwa.href="https://wa.me/"+n}},0)$("#cb").onclick=openCart;$("#ov").onclick=closeAll;$("[data-close]").onclick=closeAll;document.addEventListener("keydown",e=>e.key=="Escape"&&closeAll());
+$("#bnbag").onclick=openCart;setTimeout(()=>{const _bnwa=$("#bnwa");if(_bnwa){const n=waDigits();if(n)_bnwa.href="https://wa.me/"+n}},0);$("#cb").onclick=openCart;$("#ov").onclick=closeAll;$("[data-close]").onclick=closeAll;document.addEventListener("keydown",e=>e.key=="Escape"&&closeAll());
 $("#co").onclick=()=>{const n=waDigits();if(!n){toast("Demo store: checkout is turned off");return}if(!cart.length){toast(jp("Your bag is empty","حقيبتك فارغة"));return}
 const lines=cart.map(c=>{const k=CP(c);return k?"- "+k.n+" ("+c.size+") x"+c.q:""}).filter(Boolean).join("\n");
 const t="Hi "+(SITE.cname||"")+", I'd like to order:\n"+lines+"\nTotal: "+money(cart.reduce((a,c)=>a+(CP(c)?CP(c).price:0)*c.q,0));

@@ -463,17 +463,17 @@ const cardVar=p=>{if(!p.vars||p.vars.length<2)return[card(p)];return p.vars.map(
 const slug=c=>"cat-"+c.toLowerCase().replace(/[^a-z0-9]+/g,"-");
 const allc=[...CATS,...new Set(items.map(p=>p.cat).filter(c=>!CATS.includes(c))),...["T-shirts","Watches","Caps","Sneakers"]];
 $("#grid").innerHTML=allc.map(c=>{const l=sortItems(items.filter(p=>p.cat==c));return '<div class="csec" id="'+slug(c)+'"><div class="csh"><h3>'+esc(catName(c))+'</h3><span>'+(l.length?l.flatMap(cardVar).length+" "+tt("items"):tt("comingSoon"))+'</span></div><div class="grid">'+(l.length?l.flatMap(cardVar).map(card).join(""):[1,2,3,4].map(()=>'<div class="pc ph"><div class="pimg"><div class="phb">'+tt("photoSoon")+'</div></div><div class="pi"><div><b>'+tt("productName")+'</b></div><span class="pr">'+tt("priceSoon")+'</span></div></div>').join(""))+'</div></div>'}).join("")+`<div class="addc" id="addc"><span style="font-size:30px;line-height:1">&#65291;</span><span>Add product</span></div>`}
-$("#grid").addEventListener("click",e=>{const ph=e.target.closestt("[data-ph]");if(ph){e.stopPropagation();pickImage(+ph.dataset.ph);return}
-const rm=e.target.closestt("[data-rmp]");if(rm){e.stopPropagation();delProduct(+rm.dataset.rmp);return}
-if(e.target.closestt("[data-more]")){e.stopPropagation();openEdit(+e.target.closestt("[data-more]").dataset.more);return}
-if(e.target.closestt("#addc")){addProduct();return}
-const q=e.target.closestt("[data-q]");if(q){e.stopPropagation();if(!editing){const p=P(+q.dataset.q);const vi=+(q.dataset.vi||0);if(p&&p.price>0)add(p.id,"M",-1,(p.vars||[])[vi]?.c||"");else openP(+q.dataset.q,vi)}return}
-const c=e.target.closestt(".pc");if(c){const pcards=cardVar(P(+c.dataset.id));const vi=Math.max(0,pcards.findIndex(x=>x.img==c.querySelector("img")?.getAttribute("src")));editing?openEdit(+c.dataset.id):openP(+c.dataset.id,vi)}});
+$("#grid").addEventListener("click",e=>{const ph=e.target.closest("[data-ph]");if(ph){e.stopPropagation();pickImage(+ph.dataset.ph);return}
+const rm=e.target.closest("[data-rmp]");if(rm){e.stopPropagation();delProduct(+rm.dataset.rmp);return}
+if(e.target.closest("[data-more]")){e.stopPropagation();openEdit(+e.target.closest("[data-more]").dataset.more);return}
+if(e.target.closest("#addc")){addProduct();return}
+const q=e.target.closest("[data-q]");if(q){e.stopPropagation();if(!editing){const p=P(+q.dataset.q);const vi=+(q.dataset.vi||0);if(p&&p.price>0)add(p.id,"M",-1,(p.vars||[])[vi]?.c||"");else openP(+q.dataset.q,vi)}return}
+const c=e.target.closest(".pc");if(c){const pcards=cardVar(P(+c.dataset.id));const vi=Math.max(0,pcards.findIndex(x=>x.img==c.querySelector("img")?.getAttribute("src")));editing?openEdit(+c.dataset.id):openP(+c.dataset.id,vi)}});
 /* cart */
 function add(id,size,part,col){part=part==null?-1:part;const p=P(id);if(!p||p.stock<1)return;const l=cart.find(c=>c.id==id&&c.size==size&&(c.part==null?-1:c.part)==part&&c.col==col);l?l.q++:cart.push({id,size,q:1,part,col});SV("sh_cart.v2",cart);renderCart();toast(p.name+" "+tt("addedToBag"))}
 function renderCart(){const n=cart.reduce((a,c)=>a+c.q,0);$("#cc").textContent=n;const t=cart.reduce((a,c)=>a+((CP(c)||{}).price||0)*c.q,0);$("#dt").textContent=money(t+(cart.length?120:0));const dvv=$("#dvv");if(dvv)dvv.textContent=money(120);
 $("#di").innerHTML=cart.length?cart.map((c,i)=>{const k=CP(c);if(!k)return"";const p=k.p;return`<div class="ci"><img src="${imgSrc(p)}" alt=""><div><b>${k.n}</b><br><small>${tt("size")} ${c.size}${c.col?" · "+esc(c.col):""}</small><br><span class="qty"><button data-m="${i}">−</button><span>${c.q}</span><button data-p="${i}">+</button></span></div><b>${money(k.price*c.q)}</b></div>`}).join(""):'<p style="color:var(--mut);padding:30px 0">'+tt("bagEmpty")+'</p>'}
-$("#di").onclick=e=>{const m=e.target.closestt("[data-m]"),p=e.target.closestt("[data-p]");if(m){const i=+m.dataset.m;cart[i].q--;if(cart[i].q<1)cart.splice(i,1)}if(p)cart[+p.dataset.p].q++;SV("sh_cart.v2",cart);renderCart()};
+$("#di").onclick=e=>{const m=e.target.closest("[data-m]"),p=e.target.closest("[data-p]");if(m){const i=+m.dataset.m;cart[i].q--;if(cart[i].q<1)cart.splice(i,1)}if(p)cart[+p.dataset.p].q++;SV("sh_cart.v2",cart);renderCart()};
 function ov(on){$("#ov").classList.toggle("open",on)}
 function openCart(){$("#dr").classList.add("open");ov(true)}
 function closeAll(){$("#dr").classList.remove("open");$("#md").classList.remove("open");ov(false)}
@@ -493,7 +493,7 @@ try{const j=await authCall(mode=="in"?"token?grant_type=password":"signup",{emai
 $("#alg").onclick=()=>run("in");$("#asu").onclick=()=>run("up");$("#apw").onkeydown=e=>e.key=="Enter"&&run("in")}
 $("#mn").onclick=e=>{e.stopPropagation();const m=$("#mnp");m.classList.toggle("open");$("#mn").setAttribute("aria-expanded",m.classList.contains("open")?"true":"false")};
 $("#mna").onclick=()=>{$("#mnp").classList.remove("open");openAdmin()};
-document.addEventListener("click",e=>{if(!e.target.closestt(".mnu")&&!e.target.closestt("#mn"))$("#mnp").classList.remove("open");if(e.target.closestt("#adx"))openAdmin()});
+document.addEventListener("click",e=>{if(!e.target.closest(".mnu")&&!e.target.closest("#mn"))$("#mnp").classList.remove("open");if(e.target.closest("#adx"))openAdmin()});
 $("#cs").onclick=()=>{if(!cart.length){toast(tt("bagEmpty"));return}openOrder()};
 const OSTAT=["pending","preparing","shipped","done","cancelled"],OMAP={new:"pending",processing:"preparing"},OCOL={pending:"#fbbf24",preparing:"#60a5fa",shipped:"#a78bfa",done:"#4ade80",cancelled:"#f87171"},CL={pending:"Received",preparing:"In progress",shipped:"Shipped",done:"Delivered",cancelled:"Cancelled"};const ETAS=["","Arrives today","Arrives in 1 day","Arrives in 2 days","Arrives in 3 days","Arrives in 4 to 5 days","Arrives in about a week"];let ETA={},TRACK={},DBV=0,ATAB="o",ORDS=[];
 let TESTO=[],OFLT="all";

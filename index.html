@@ -698,7 +698,7 @@ const w=$("#wanum");if(w)w.textContent=n?"+"+n:(isAdm?"No number set yet. · ا�
 document.title=SITE.brand||"Shadow Store"}
 const PH="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="#16161e"/><text x="200" y="258" fill="#4b4b5e" font-family="sans-serif" font-size="17" text-anchor="middle">No photo</text></svg>');
 const normU=u=>(u||"").replace(/[?&]v=[^&]*$/,"");
-const AV="20261201c";
+const AV="20261201d";
 function imgSrc(p){const v=p&&p.img;if(!v)return PH;if(/^assets\//.test(v))return /[?]/.test(v)?v:v+"?v="+AV;if(/^https?:\/\/.*\/assets\/[^?]+$/.test(v))return v+"?v="+AV;return /^data:|^https?:/.test(v)?v:(IM[v]||PH)}
 const LD=ST("sh_items.v5",null);let LOCAL_DRAFT=Array.isArray(LD)&&LD.length>0,editing=false;
 function saveLocal(){SV("sh_items.v5",items);SV("sh_copy.v1",SITE)}

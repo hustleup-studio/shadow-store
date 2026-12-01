@@ -713,9 +713,11 @@ const GAL={16:{"Burgundy":["assets/crewneck-set-burgundy-omar.jpg"]}};
 const galArr=(pid,c)=>{const g=GAL[pid];if(!g)return null;const k=Object.keys(g).find(k=>k.toLowerCase()==String(c||"").toLowerCase());const arr=k?g[k]:(c?null:g[""]);return(arr&&arr.length)?arr:null};
 const galFirstC=(p,c)=>{const a=galArr(p.id,c);return a?a[0]:null};
 /* colours Omar approved adding, merged over the DB catalog */
-const EXTRA_VARS={15:[{c:"Charcoal",hex:"#3d3d40",img:"assets/g15-charcoal-1.jpg"},{c:"Grey",hex:"#b9bdc4",img:"assets/g15-grey-1.jpg"}],16:[{c:"Grey",hex:"#b9bdc4",img:"assets/g16-grey-1.jpg"},{c:"Green",hex:"#0f5a43",img:"assets/g16-green-1.jpg"}]};
-const mergeExtra=()=>{(items||[]).forEach(p=>{const ex=EXTRA_VARS[p.id];if(!ex)return;p.vars=p.vars||[];ex.forEach(v=>{if(!p.vars.some(x=>String(x.c).toLowerCase()==v.c.toLowerCase()))p.vars.push({...v})})})};
-const AV="20261201u";
+const EXTRA_VARS={12:[{c:"Charcoal",hex:"#3d3d40",img:"assets/g15-charcoal-1.jpg"}],15:[{c:"Grey",hex:"#b9bdc4",img:"assets/g15-grey-1.jpg"},{c:"Navy",hex:"#1d2a4a",img:"assets/hoodie-navy.jpg"},{c:"Lilac",hex:"#c4a2df",img:"assets/hoodie-lilac.jpg"},{c:"Black 2",hex:"#1d1d1f",img:"assets/hoodie-black.jpg"}],17:[{c:"Grey",hex:"#b9bdc4",img:"assets/g16-grey-1.jpg"},{c:"Green",hex:"#0f5a43",img:"assets/g16-green-1.jpg"}]};
+/* photo grouping rule (Omar): boy-and-girl pair photo = oversized, any other photo = Boxy Fit */
+const DROP_VARS={12:["Navy","Lilac","Black"],15:["Charcoal"],16:["Grey","Green"]};
+const mergeExtra=()=>{(items||[]).forEach(p=>{const dr=DROP_VARS[p.id];if(dr&&p.vars)p.vars=p.vars.filter(x=>!dr.some(n=>n.toLowerCase()==String(x.c).toLowerCase()));const ex=EXTRA_VARS[p.id];if(!ex)return;p.vars=p.vars||[];ex.forEach(v=>{if(!p.vars.some(x=>String(x.c).toLowerCase()==v.c.toLowerCase()))p.vars.push({...v})});if(p.vars.length&&!p.vars.some(x=>x.img==p.img)&&p.id!=15&&p.id!=16)p.img=p.vars[0].img;if(p.id==12||p.id==17){const f=p.vars[0];if(f)p.img=f.img}})};
+const AV="20261201v";
 function imgSrc(p){const v=p&&p.img;if(!v)return PH;if(/^assets\//.test(v))return /[?]/.test(v)?v:v+"?v="+AV;if(/^https?:\/\/.*\/assets\/[^?]+$/.test(v))return v+"?v="+AV;return /^data:|^https?:/.test(v)?v:(IM[v]||PH)}
 const LD=ST("sh_items.v5",null);let LOCAL_DRAFT=Array.isArray(LD)&&LD.length>0,editing=false;
 function saveLocal(){SV("sh_items.v5",items);SV("sh_copy.v1",SITE)}

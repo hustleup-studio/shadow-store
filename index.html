@@ -550,7 +550,7 @@ const rm=e.target.closest("[data-rmp]");if(rm){e.stopPropagation();delProduct(+r
 if(e.target.closest("[data-more]")){e.stopPropagation();openEdit(+e.target.closest("[data-more]").dataset.more);return}
 if(e.target.closest("#addc")){addProduct();return}
 const q=e.target.closest("[data-q]");if(q){e.stopPropagation();if(!editing){const p=P(+q.dataset.q);const vi=+(q.dataset.vi||0);if(p&&p.price>0)add(p.id,"M",-1,(p.vars||[])[vi]?.c||"");else openP(+q.dataset.q,vi)}return}
-const c=e.target.closest(".pc");if(c){const pcards=window.__cv(P(+c.dataset.id));const vi=Math.max(0,pcards.findIndex(x=>x.img==c.querySelector("img")?.getAttribute("src")));editing?openEdit(+c.dataset.id):openP(+c.dataset.id,vi)}});
+const c=e.target.closest(".pc");if(c){const pcards=window.__cv(P(+c.dataset.id));const vi=Math.max(0,pcards.findIndex(x=>normU(x.img)==normU(c.querySelector("img")?.getAttribute("src"))));editing?openEdit(+c.dataset.id):openP(+c.dataset.id,vi)}});
 /* cart */
 function add(id,size,part,col){part=part==null?-1:part;const p=P(id);if(!p||p.stock<1)return;const l=cart.find(c=>c.id==id&&c.size==size&&(c.part==null?-1:c.part)==part&&c.col==col);l?l.q++:cart.push({id,size,q:1,part,col});SV("sh_cart.v2",cart);renderCart();toast(p.name+" added to bag")}
 function renderCart(){const n=cart.reduce((a,c)=>a+c.q,0);$("#cc").textContent=n;const bncc=$("#bncc");if(bncc)bncc.textContent=n;const t=cart.reduce((a,c)=>a+((CP(c)||{}).price||0)*c.q,0);$("#dt").textContent=money(t+(cart.length?120:0));
@@ -697,7 +697,9 @@ const n=waDigits(),b=$("#wabtn");if(b){b.style.display=n?"":"none";b.href=n?"htt
 const w=$("#wanum");if(w)w.textContent=n?"+"+n:(isAdm?"No number set yet. · الرقم غير مضاف بعد. Add one in Edit \u2192 Text & contact.":jp("Ordering by message opens soon.","الطلب بالرسائل قريبًا."));
 document.title=SITE.brand||"Shadow Store"}
 const PH="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="#16161e"/><text x="200" y="258" fill="#4b4b5e" font-family="sans-serif" font-size="17" text-anchor="middle">No photo</text></svg>');
-function imgSrc(p){const v=p&&p.img;if(!v)return PH;return /^data:|^https?:|^assets\//.test(v)?v:(IM[v]||PH)}
+const normU=u=>(u||"").replace(/[?&]v=[^&]*$/,"");
+const AV="20261201b";
+function imgSrc(p){const v=p&&p.img;if(!v)return PH;if(/^assets\//.test(v))return /[?]/.test(v)?v:v+"?v="+AV;if(/^https?:\/\/.*\/assets\/[^?]+$/.test(v))return v+"?v="+AV;return /^data:|^https?:/.test(v)?v:(IM[v]||PH)}
 const LD=ST("sh_items.v5",null);let LOCAL_DRAFT=Array.isArray(LD)&&LD.length>0,editing=false;
 function saveLocal(){SV("sh_items.v5",items);SV("sh_copy.v1",SITE)}
 async function saveAll(){saveLocal();if(admin&&isAdm){await persist();LOCAL_DRAFT=false}else{LOCAL_DRAFT=true}setEStatus()}

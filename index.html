@@ -728,7 +728,7 @@ const PLAN={12:[{c:"Navy",hex:"#1d2a4a",img:"assets/hoodie-navy.jpg"},{c:"Lilac"
 const mergeExtra=()=>{(items||[]).forEach(p=>{const pl=PLAN[p.id];if(!pl)return;p.vars=pl.map(v=>({...v}));p.img=p.vars[0].img})};
 const AV="20261202f";
 function imgSrc(p){const v=p&&p.img;if(!v)return PH;if(/^assets\//.test(v))return /[?]/.test(v)?v:v+"?v="+AV;if(/^https?:\/\/.*\/assets\/[^?]+$/.test(v))return v+"?v="+AV;return /^data:|^https?:/.test(v)?v:(IM[v]||PH)}
-const LD=ST("sh_items.v5",null);let LOCAL_DRAFT=Array.isArray(LD)&&LD.length>0,editing=false;
+const LD=null;try{localStorage.removeItem("sh_items.v5");localStorage.removeItem("sh_copy.v1")}catch(e){}let LOCAL_DRAFT=false,editing=false;
 function saveLocal(){SV("sh_items.v5",items);SV("sh_copy.v1",SITE)}
 async function saveAll(){saveLocal();if(admin&&isAdm){await persist();LOCAL_DRAFT=false}else{LOCAL_DRAFT=true}setEStatus()}
 function setEStatus(){const el=$("#est"),pb=$("#epub");if(!el)return;const shared=admin&&isAdm;

@@ -569,9 +569,9 @@ function openCart(){$("#dr").classList.add("open");ov(true)}
 function closeAll(){$("#dr").classList.remove("open");$("#md").classList.remove("open");ov(false)}
 $("#bnbag").onclick=openCart;setTimeout(()=>{const _bnwa=$("#bnwa");if(_bnwa){const n=waDigits();if(n)_bnwa.href="https://wa.me/"+n}},0);$("#cb").onclick=openCart;$("#ov").onclick=closeAll;$("[data-close]").onclick=closeAll;document.addEventListener("keydown",e=>e.key=="Escape"&&closeAll());
 $("#co").onclick=()=>{const n=waDigits();if(!n){toast(jp("Checkout is unavailable right now","الطلب غير متاح الآن"));return}if(!cart.length){toast(jp("Your bag is empty","حقيبتك فارغة"));return}
-const gf=GFEE(GOV);if(gf==null){toast(jp("Choose your governorate first","اختر المحافظة أولًا"));const dg=$("#dgov");if(dg)dg.focus();return}
+const gf=GFEE(GOV);
 const lines=cart.map(c=>{const k=CP(c);return k?"- "+k.n+" ("+c.size+") x"+c.q:""}).filter(Boolean).join("\n");const sub=cart.reduce((a,c)=>a+(CP(c)?CP(c).price:0)*c.q,0);
-const t="Hi "+(SITE.cname||"")+", I'd like to order:\n"+lines+"\nSubtotal: "+money(sub)+"\nGovernorate: "+GNAME(GOV,"en")+" ("+GNAME(GOV,"ar")+")\nDelivery: "+money(gf)+"\nTotal: "+money(sub+gf);
+const t="Hi "+(SITE.cname||"")+", I'd like to order:\n"+lines+"\nSubtotal: "+money(sub)+(gf==null?"":"\nGovernorate: "+GNAME(GOV,"en")+" ("+GNAME(GOV,"ar")+")\nDelivery: "+money(gf)+"\nTotal: "+money(sub+gf));
 window.open("https://wa.me/"+n+"?text="+encodeURIComponent(t),"_blank")};
 function openZoom(src){let z=document.querySelector("#zbox");if(!z){z=document.createElement("div");z.id="zbox";z.innerHTML='<button class="zx" aria-label="Close">\u2715</button><img alt="">';document.body.appendChild(z);z.querySelector(".zx").onclick=e=>{e.stopPropagation();z.classList.remove("open","z")};z.onclick=e=>{if(e.target.tagName!=="IMG"){z.classList.remove("open","z")}}}
 const im=z.querySelector("img");if(im)im.src=src;z.classList.add("open");z.classList.remove("z")}

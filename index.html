@@ -707,7 +707,7 @@ const galFirstC=(p,c)=>{const a=galArr(p.id,c);return a?a[0]:null};
 /* colours Omar approved adding, merged over the DB catalog */
 const EXTRA_VARS={15:[{c:"Charcoal",hex:"#3d3d40",img:"assets/g15-charcoal-1.jpg"},{c:"Grey",hex:"#b9bdc4",img:"assets/g15-grey-1.jpg"}],16:[{c:"Grey",hex:"#b9bdc4",img:"assets/g16-grey-1.jpg"},{c:"Green",hex:"#0f5a43",img:"assets/g16-green-1.jpg"}]};
 const mergeExtra=()=>{(items||[]).forEach(p=>{const ex=EXTRA_VARS[p.id];if(!ex)return;p.vars=p.vars||[];ex.forEach(v=>{if(!p.vars.some(x=>String(x.c).toLowerCase()==v.c.toLowerCase()))p.vars.push({...v})})})};
-const AV="20261201g";
+const AV="20261201h";
 function imgSrc(p){const v=p&&p.img;if(!v)return PH;if(/^assets\//.test(v))return /[?]/.test(v)?v:v+"?v="+AV;if(/^https?:\/\/.*\/assets\/[^?]+$/.test(v))return v+"?v="+AV;return /^data:|^https?:/.test(v)?v:(IM[v]||PH)}
 const LD=ST("sh_items.v5",null);let LOCAL_DRAFT=Array.isArray(LD)&&LD.length>0,editing=false;
 function saveLocal(){SV("sh_items.v5",items);SV("sh_copy.v1",SITE)}

@@ -700,13 +700,13 @@ document.title=SITE.brand||"Shadow Store"}
 const PH="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="#16161e"/><text x="200" y="258" fill="#4b4b5e" font-family="sans-serif" font-size="17" text-anchor="middle">No photo</text></svg>');
 const normU=u=>(u||"").replace(/[?&]v=[^&]*$/,"");
 /* Real photo galleries per product/colour, merged over the DB catalog (no DB write needed) */
-const GAL={16:{"Burgundy":["assets/crewneck-set-burgundy-2.jpg","assets/crewneck-set-burgundy-front.jpg","assets/crewneck-set-burgundy-back.jpg","assets/g16-burgundy-4.jpg"]}};
+const GAL={16:{"Burgundy":["assets/crewneck-set-burgundy-omar.jpg"]}};
 const galArr=(pid,c)=>{const g=GAL[pid];if(!g)return null;const k=Object.keys(g).find(k=>k.toLowerCase()==String(c||"").toLowerCase());const arr=k?g[k]:(c?null:g[""]);return(arr&&arr.length)?arr:null};
 const galFirstC=(p,c)=>{const a=galArr(p.id,c);return a?a[0]:null};
 /* colours Omar approved adding, merged over the DB catalog */
 const EXTRA_VARS={15:[{c:"Charcoal",hex:"#3d3d40",img:"assets/g15-charcoal-1.jpg"},{c:"Grey",hex:"#b9bdc4",img:"assets/g15-grey-1.jpg"}],16:[{c:"Grey",hex:"#b9bdc4",img:"assets/g16-grey-1.jpg"},{c:"Green",hex:"#0f5a43",img:"assets/g16-green-1.jpg"}]};
 const mergeExtra=()=>{(items||[]).forEach(p=>{const ex=EXTRA_VARS[p.id];if(!ex)return;p.vars=p.vars||[];ex.forEach(v=>{if(!p.vars.some(x=>String(x.c).toLowerCase()==v.c.toLowerCase()))p.vars.push({...v})})})};
-const AV="20261201m";
+const AV="20261201n";
 function imgSrc(p){const v=p&&p.img;if(!v)return PH;if(/^assets\//.test(v))return /[?]/.test(v)?v:v+"?v="+AV;if(/^https?:\/\/.*\/assets\/[^?]+$/.test(v))return v+"?v="+AV;return /^data:|^https?:/.test(v)?v:(IM[v]||PH)}
 const LD=ST("sh_items.v5",null);let LOCAL_DRAFT=Array.isArray(LD)&&LD.length>0,editing=false;
 function saveLocal(){SV("sh_items.v5",items);SV("sh_copy.v1",SITE)}

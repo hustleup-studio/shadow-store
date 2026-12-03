@@ -466,6 +466,15 @@ body{padding-bottom:64px}
 .wasp{color:var(--mut);font-weight:400;font-size:.8em;text-decoration:line-through;margin:0 6px}.ofr{display:table;margin-top:5px;background:var(--acc);color:#0a0a0e;font-size:11px;font-weight:700;letter-spacing:0;border-radius:6px;padding:3px 9px;line-height:1.3;white-space:nowrap}.mi .pr .ofr{font-size:12px;margin-top:8px}[dir=rtl] .wasp{margin:0 6px}
 .socslot{display:flex;gap:8px;flex-wrap:wrap;margin-top:10px}.socslot:empty{display:none}.soca{display:inline-flex;align-items:center;gap:6px;height:36px;padding:0 14px;border-radius:999px;border:1px solid var(--line);color:var(--fg);text-decoration:none;font-size:13px;transition:.2s}.soca:hover{border-color:var(--acc)}
 #mna,#fadm{display:none!important}body.adm #mna,body.showadm #mna,body.showadm #fadm{display:inline-flex!important}body.adm #mna{display:block!important}
+#store2 .s2grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(240px,1fr));gap:22px}
+#store2 .s2img{aspect-ratio:auto;background:var(--bg2)}
+#store2 .s2img img{width:100%;height:auto;display:block}
+#store2 .s2row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 4px 0}
+#store2 .s2row button{min-width:44px;height:38px;padding:0 12px;border-radius:12px;border:1px solid var(--line);background:transparent;color:inherit;font-size:13px;cursor:pointer;transition:.2s;font-family:inherit}
+#store2 .s2row button.on{background:var(--fg);color:var(--bg);border-color:var(--fg)}
+#store2 .s2row button:disabled{opacity:.3;cursor:default;text-decoration:line-through}
+#store2 .s2wa{margin:12px 4px 0;height:46px;border-radius:99px;justify-content:center;display:flex;align-items:center;font-size:14px}
+@media(max-width:560px){#store2 .s2grid{grid-template-columns:1fr 1fr;gap:14px}}
 </style></head><body>
 <nav><div class="wrap"><a class="logo" href="#top" style="color:inherit;text-decoration:none;display:flex;align-items:center;gap:10px"><img src="assets/logo.jpg" alt="Shadow Store" width="36" height="36" style="width:36px;height:36px;object-fit:cover;border-radius:8px;flex:none"><span data-copy="brand">Shadow Store</span></a>
 <div class="links"><a href="#top"><i class="le">Home</i><i class="la">الرئيسية</i></a><a href="#shop"><i class="le">Shop</i><i class="la">تسوق</i></a><a href="#contact"><i class="le">Contact</i><i class="la">تواصل</i></a></div>
@@ -482,6 +491,7 @@ body{padding-bottom:64px}
 
 
 <section class="dash" id="dashboard"><div class="wrap"><div style="position:sticky;top:0;z-index:6;background:var(--bg);padding:12px 0 10px;border-bottom:1px solid var(--line);margin-bottom:16px"><button class="btn pri" id="adsave2" style="width:100%;height:58px;font-size:21px;font-weight:800;justify-content:center;border-radius:14px">حفظ · Save</button></div><div class="sh"><div><span class="tag">Admin</span><h2><i class="le">Admin panel.</i><i class="la">لوحة الإدارة</i></h2></div><div style="display:flex;gap:10px;align-items:center"><button class="btn pri" id="adsave" style="height:52px;padding:0 34px;font-size:19px;font-weight:800;white-space:nowrap;flex:none">حفظ · Save</button><button class="btn" id="adback"><i class="le">← Back to store</i><i class="la">عودة للمتجر</i></button></div></div><div id="dbox"></div></div></section>
+<section id="store2"><div class="wrap"><div class="sh rv"><div><span class="tag"><i class="le">Store 2</i><i class="la">متجر 2</i></span><h2><i class="le">Shoes.</i><i class="la">أحذية.</i></h2></div><p><i class="le">Display only. Order and confirm on WhatsApp.</i><i class="la">للعرض فقط. الطلب والتأكيد على واتساب.</i></p></div><div class="s2grid" id="s2grid"></div></div></section>
 <section id="steps"><div class="wrap"><div class="sh rv"><div><span class="tag"><i class="le">How it works</i><i class="la">خطوات الطلب</i></span><h2><i class="le">Order in three steps.</i><i class="la">اطلب في ثلاث خطوات</i></h2></div></div><div class="st3"><div><b>01</b><h3><i class="le">Choose</i><i class="la">اختار</i></h3><p><i class="le">Pick your items and your size.</i><i class="la">اختار المنتج والمقاس</i></p></div><div><b>02</b><h3><i class="le">Order</i><i class="la">اطلب</i></h3><p><i class="le">Add to bag, leave your name, phone and address.</i><i class="la">أضف للحقيبة واكتب اسمك ورقمك وعنوانك</i></p></div><div><b>03</b><h3><i class="le">Confirm</i><i class="la">تأكيد</i></h3><p><i class="le">Delivery is LE 85 to 120 by governorate. We confirm by phone.</i><i class="la">التوصيل من ٨٥ إلى ١٢٠ جنيه حسب المحافظة. نأكد الطلب تليفونيًا</i></p></div></div></div></section>
 <section id="faq"><div class="wrap"><div class="sh rv"><div><span class="tag"><i class="le">Help</i><i class="la">مساعدة</i></span><h2><i class="le">Questions.</i><i class="la">الأسئلة الشائعة</i></h2></div></div><div class="faqs"><details class="acc"><summary><i class="le">Can I buy one item?</i><i class="la">أقدر أشتري قطعة واحدة؟</i></summary><p><i class="le">Yes. Open any product, pick your size and add it to your bag.</i><i class="la">نعم، افتح المنتج واختر المقاس وأضفه للحقيبة</i></p></details><details class="acc"><summary><i class="le">How do I know where my order is?</i><i class="la">أعرف طلبي وصل لفين إزاي؟</i></summary><p><i class="le">We confirm every order by phone or WhatsApp. You can message us there any time about your order.</i><i class="la">نأكد كل طلب تليفونيًا أو على واتساب، وتقدر تسألنا عن طلبك في أي وقت على نفس الرقم</i></p></details><details class="acc"><summary><i class="le">What sizes are available?</i><i class="la">المقاسات المتاحة إيه؟</i></summary><p><i class="le">See the size guide on each product.</i><i class="la">شاهد جدول المقاسات داخل كل منتج</i></p></details></div></div></section>
 
@@ -786,4 +796,40 @@ const SOCIALS=[
 </script><script>
 /* Admin entry is hidden from visitors. The owner opens the site with #admin at the end of the link. */
 (function(){function go(){if(location.hash==="#admin"){document.body.classList.add("showadm");setTimeout(function(){var b=document.getElementById("fadm");if(b)b.click()},400);history.replaceState(null,"",location.pathname+location.search)}}go();addEventListener("hashchange",go)})();
-</script></body></html>
+</script><script>
+const S2=[{id:"wear",name:"WEAir 990470",price:"LE 600.00",colors:[{en:"White",ar:"أبيض",img:"assets/wear-990470-white.png",sizes:[41,42,43,44,45]},{en:"Black",ar:"أسود",img:"assets/wear-990470-black.png",sizes:[41,42,43,44,45]}]}];
+(function(){
+const g=document.getElementById("s2grid");if(!g)return;
+const ar=()=>document.documentElement.lang=="ar";
+S2.forEach(p=>{
+ const card=document.createElement("div");card.className="pc s2c";
+ let ci=0,si=-1;
+ const img=document.createElement("img");img.loading="lazy";img.alt=p.name;
+ const pimg=document.createElement("div");pimg.className="pimg s2img";pimg.appendChild(img);
+ const pi=document.createElement("div");pi.className="pi";
+ pi.innerHTML='<div><b>'+p.name+'</b><small><span class="stl"><i class="le">Store 2</i><i class="la">متجر 2</i></span> &middot; <span class="s2cl"></span></small></div><span class="pr">'+p.price+'</span>';
+ const crow=document.createElement("div");crow.className="s2row s2colors";
+ const srow=document.createElement("div");srow.className="s2row s2sizes";
+ const wa=document.createElement("a");wa.className="btn wapp s2wa";wa.target="_blank";wa.rel="noopener";
+ wa.innerHTML='<i class="le">Order on WhatsApp</i><i class="la">اطلب على واتساب</i>';
+ const allSizes=[...new Set([].concat(...p.colors.map(c=>c.sizes)))].sort((a,b)=>a-b);
+ function refresh(){
+  const c=p.colors[ci];
+  img.src=c.img;img.alt=p.name+" "+c.en;
+  pi.querySelector(".s2cl").innerHTML='<i class="le">'+c.en+'</i><i class="la">'+c.ar+'</i>';
+  [...crow.children].forEach((b,i)=>b.classList.toggle("on",i==ci));
+  if(si>=0&&!c.sizes.includes(si))si=-1;
+  [...srow.children].forEach((b,i)=>{const sz=allSizes[i];const ok=c.sizes.includes(sz);b.disabled=!ok;b.classList.toggle("on",si==sz&&ok)});
+  const sizeTxt=si>=0?(ar()?" مقاس "+si:" size "+si):"";
+  const colTxt=ar()?c.ar:c.en;
+  const msg=ar()?("أريد طلب "+p.name+" لون "+colTxt+sizeTxt):("I'd like to order "+p.name+" in "+colTxt+sizeTxt);
+  wa.href="https://wa.me/201550046734?text="+encodeURIComponent(msg);
+ }
+ p.colors.forEach((c,i)=>{const b=document.createElement("button");b.type="button";b.innerHTML='<i class="le">'+c.en+'</i><i class="la">'+c.ar+'</i>';b.onclick=()=>{ci=i;refresh()};crow.appendChild(b)});
+ allSizes.forEach(sz=>{const b=document.createElement("button");b.type="button";b.textContent=sz;b.onclick=()=>{si=(si==sz?-1:sz);refresh()};srow.appendChild(b)});
+ card.appendChild(pimg);card.appendChild(pi);card.appendChild(crow);card.appendChild(srow);card.appendChild(wa);
+ g.appendChild(card);refresh();
+});
+})();
+</script>
+</body></html>

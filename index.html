@@ -480,7 +480,7 @@ body{padding-bottom:64px}
 <div class="mq"><div id="mq"></div></div>
 
 <section id="shop"><div class="wrap"><div class="sh rv"><div><span class="tag"><i class="le">The collection</i><i class="la">المجموعة</i></span><h2 data-copy="shoph"><i class="le">Essentials, elevated.</i><i class="la">أساسيات بمستوى أعلى</i></h2></div><p data-copy="shopp">T-shirts, pants, watches, caps and sneakers. Cut oversized, clean lines.</p></div>
-<div class="filters rv" id="flt"></div><div class="grid" id="grid"></div><div class="csec" id="s2sec"><div class="csh"><h3><i class="le">Shoes</i><i class="la">أحذية</i></h3><span><i class="le">Store Two</i><i class="la">ستور تو</i></span></div><div class="grid" id="s2grid"></div></div></div></section>
+<div class="filters rv" id="flt"></div><div class="grid" id="grid"></div><div class="csec" id="s2sec"><div class="csh"><h3><i class="le">Shoes</i><i class="la">أحذية</i></h3><span><i class="le">Store Two</i><i class="la">ستور تو</i></span></div><div class="grid" id="s2grid"></div></div><div class="csec" id="s3sec"><div class="csh"><h3><i class="le">Store 3</i><i class="la">ستور 3</i></h3></div><div class="grid" id="s3grid"></div></div></div></section>
 
 
 
@@ -874,6 +874,49 @@ g.innerHTML=S2.map((p,i)=>`<div class="pc rv in" data-s2="${i}"><div class="pimg
 g.addEventListener("click",e=>{const c=e.target.closest("[data-s2]");if(c)openS2(+c.dataset.s2)});
 const flt=document.getElementById("flt");
 const ensureChip=()=>{if(flt&&!document.getElementById("s2chip")){const b=document.createElement("button");b.className="chip";b.id="s2chip";b.innerHTML='<i class="le">Shoes</i><i class="la">أحذية</i>';b.onclick=()=>{const t=document.getElementById("s2sec");t&&t.scrollIntoView({behavior:"smooth",block:"start"})};const srt=flt.querySelector(".srt");flt.insertBefore(b,srt)}};
+ensureChip();
+if(flt)new MutationObserver(ensureChip).observe(flt,{childList:true})
+})();
+</script>
+
+<script>
+const S3=[
+{en:"Khamrah by Lattafa Perfume (Unisex)",ar:"برفان خمرة من لطافة (يونيسكس)",p:"LE 850.00",imgs:["assets/pr001-01.webp","assets/pr001-02.webp"]},
+{en:"Terroni Perfume (Unisex)",ar:"برفان Terroni (يونيسكس)",p:"LE 850.00",imgs:["assets/pr004-01.jpg","assets/pr004-02.jpg"]},
+{en:"Women's Oversized T-shirt",ar:"تيشيرت أوفرسايز حريمي",p:"LE 550.00",imgs:["assets/sowc001-01.jpeg","assets/sowc001-02.jpeg","assets/sowc001-03.jpeg","assets/sowc001-04.png","assets/sowc001-05.jpeg","assets/sowc001-06.jpeg","assets/sowc001-07.jpeg","assets/sowc001-08.webp","assets/sowc001-09.jpg"],cols:[["Pink","وردي"],["Yellow","أصفر"],["White","أبيض"],["Burgundy","عنابي"],["Olive","زيتي"],["Navy (Petrol)","كحلي (بترولي)"],["Dark Grey","رمادي غامق"],["Light Pink","بينك فاتح"]]},
+{en:"No-Buckle Rubber Belt (2 pcs)",ar:"حزام كاوتش بدون إبزيم (قطعتين)",p:"LE 270.00",imgs:["assets/camc002-01.jpg","assets/camc002-02.jpg"],cols:[["Brown","بني"],["White","أبيض"],["Black","أسود"]]},
+{en:"Imported Oversized Knit Pullover",ar:"بولوفر تريكو أوفرسايز مستورد",p:"LE 500.00",imgs:["assets/cawc002-01.jpg","assets/cawc002-02.jpg","assets/cawc002-03.jpg","assets/cawc002-04.jpg","assets/cawc002-05.jpg","assets/cawc002-06.jpg","assets/cawc002-07.jpg"],cols:[["Brown","بني"],["Black","أسود"],["Beige","بيج"],["Burgundy","عنابي"]]},
+{en:"Red Plaid Pajama Pants",ar:"بنطلون بيجامة كاروهات أحمر",p:"LE 345.00",imgs:["assets/cawc005-01.jpg","assets/cawc005-02.jpg"]},
+{en:"Striped Knit Pullover",ar:"بولوفر تريكو مخطط",p:"LE 430.00",imgs:["assets/cawc006-01.jpg","assets/cawc006-02.png","assets/cawc006-03.png","assets/cawc006-04.jpg","assets/cawc006-05.jpg"],cols:[["Burgundy","عنابي"],["Black","أسود"],["Brown","بني"],["Green","أخضر"]]},
+{en:"Women's Sweatshirt (PROSECCO MOOD)",ar:"سويت شيرت حريمي (PROSECCO MOOD)",p:"LE 360.00",imgs:["assets/cawc009-01.jpg","assets/cawc009-02.jpg","assets/cawc009-03.jpg","assets/cawc009-04.jpg","assets/cawc009-05.jpg","assets/cawc009-06.jpg","assets/cawc009-07.jpg","assets/cawc009-08.jpg","assets/cawc009-09.jpg","assets/cawc009-10.jpg"]},
+{en:"Cloud-Print Knit Pullover",ar:"بولوفر تريكو بطبعة سحاب",p:"LE 460.00",imgs:["assets/cawc011-01.webp","assets/cawc011-02.webp","assets/cawc011-03.jpg","assets/cawc011-04.jpg"]},
+{en:"Winter Fur Scarf",ar:"شال فرو شتوي",p:"LE 275.00",imgs:["assets/cawc015-01.jpg","assets/cawc015-02.jpg","assets/cawc015-03.jpg","assets/cawc015-04.jpg","assets/cawc015-05.jpg","assets/cawc015-06.jpg"],cols:[["Black","أسود"],["White","أبيض"],["Beige","بيج"]]},
+{en:"Ribbed Velvet Shirt",ar:"قميص مخمل مضلع",p:"LE 390.00",imgs:["assets/cawc003-01.jpg","assets/cawc003-02.jpg"]},
+{en:"Women's 2-Piece Winter Pajama Set",ar:"طقم بيجامة شتوي حريمي قطعتين",p:"LE 400.00",imgs:["assets/mawc001-01.webp","assets/mawc001-02.jpg","assets/mawc001-03.jpg","assets/mawc001-04.jpg","assets/mawc001-05.jpg","assets/mawc001-06.jpg"],cols:[["Pink","بينك"],["Navy","كحلي"],["Turquoise","تركواز"],["Black","أسود"],["Red","أحمر"]]}
+];
+function openS3(i){const p=S3[i];if(!p)return;let ii=0,ci=p.cols?0:-1;
+const m=document.getElementById("md");
+m.innerHTML=`<button class="ib x" data-close2>✕</button><div class="mdsc"><div class="mg"><div class="tilt"><div class="thstrip" id="ths"><span id="thp" style="display:contents"></span></div><div class="ti" id="ti"></div></div><div class="mi"><span class="tag"><i class="le">Store 3</i><i class="la">ستور 3</i></span><h2><i class="le">${p.en}</i><i class="la">${p.ar}</i></h2>${p.cols?`<small style="color:var(--mut)"><i class="le">Colour</i><i class="la">اللون</i></small><div class="sz" id="s3cols">${p.cols.map((c,j)=>`<button type="button" class="${j==0?"on":""}" data-c="${j}"><i class="le">${c[0]}</i><i class="la">${c[1]}</i></button>`).join("")}</div>`:""}<div class="pr">${p.p}</div><button class="btn wapp" style="width:100%;justify-content:center;margin-top:12px" id="s3wa"><i class="le">Order on WhatsApp</i><i class="la">اطلب على واتساب</i></button></div></div></div>`;
+const ti=m.querySelector("#ti");
+const show=()=>{ti.innerHTML=`<img class="s2i" src="${p.imgs[ii]}" alt="${p.en}"><div class="gl"></div>`};
+const refresh=()=>{if(p.cols)m.querySelectorAll("#s3cols [data-c]").forEach(b=>b.classList.toggle("on",+b.dataset.c==ci));
+const colTxt=ci>=0?(document.documentElement.lang=="ar"?(" "+p.cols[ci][1]):(" "+p.cols[ci][0])):"";
+const msg=document.documentElement.lang=="ar"?("أريد طلب "+p.ar+colTxt):("I'd like to order "+p.en+colTxt);
+m.querySelector("#s3wa").onclick=()=>window.open("https://wa.me/201550046734?text="+encodeURIComponent(msg),"_blank")};
+const thp=m.querySelector("#thp");
+thp.innerHTML=p.imgs.map((im,j)=>`<button type="button" data-t="${j}" aria-label="photo ${j+1}"><img src="${im}" alt=""></button>`).join("");
+thp.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{ii=+b.dataset.t;thp.querySelectorAll("[data-t]").forEach(x=>x.classList.toggle("on",x==b));show()});
+thp.querySelector('[data-t="0"]').classList.add("on");
+if(p.cols)m.querySelectorAll("#s3cols [data-c]").forEach(b=>b.onclick=()=>{ci=+b.dataset.c;refresh()});
+refresh();show();
+m.classList.add("open");document.getElementById("ov").classList.add("open");m.querySelector("[data-close2]").onclick=()=>{m.classList.remove("open");document.getElementById("ov").classList.remove("open")};
+const iv=setInterval(()=>{if(!m.classList.contains("open"))clearInterval(iv)},400)}
+(function(){
+const g=document.getElementById("s3grid");if(!g)return;
+g.innerHTML=S3.map((p,i)=>`<div class="pc rv in" data-s3="${i}"><div class="pimg"><img loading="lazy" src="${p.imgs[0]}" alt="${p.en}"><button class="qa" data-s3="${i}"><i class="le">View</i><i class="la">عرض</i></button></div><div class="pi"><div><b><i class="le">${p.en}</i><i class="la">${p.ar}</i></b><small><span class="stl"><i class="le">Store 3</i><i class="la">ستور 3</i></span>${p.cols?` · ${p.cols.length}<i class="le"> colours</i><i class="la"> ألوان</i>`:""}</small></div><span class="pr">${p.p}</span></div></div>`).join("");
+g.addEventListener("click",e=>{const c=e.target.closest("[data-s3]");if(c)openS3(+c.dataset.s3)});
+const flt=document.getElementById("flt");
+const ensureChip=()=>{if(flt&&!document.getElementById("s3chip")){const b=document.createElement("button");b.className="chip";b.id="s3chip";b.innerHTML='<i class="le">Store 3</i><i class="la">ستور 3</i>';b.onclick=()=>{const t=document.getElementById("s3sec");t&&t.scrollIntoView({behavior:"smooth",block:"start"})};const srt=flt.querySelector(".srt");flt.insertBefore(b,srt)}};
 ensureChip();
 if(flt)new MutationObserver(ensureChip).observe(flt,{childList:true})
 })();

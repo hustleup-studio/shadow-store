@@ -575,7 +575,7 @@ window.open("https://wa.me/"+n+"?text="+encodeURIComponent(t),"_blank")};
 function openZoom(src){let z=document.querySelector("#zbox");if(!z){z=document.createElement("div");z.id="zbox";z.innerHTML='<button class="zx" aria-label="Close">\u2715</button><img alt="">';document.body.appendChild(z);z.querySelector(".zx").onclick=e=>{e.stopPropagation();z.classList.remove("open","z")};z.onclick=e=>{if(e.target.tagName!=="IMG"){z.classList.remove("open","z")}}}
 const im=z.querySelector("img");if(im)im.src=src;z.classList.add("open");z.classList.remove("z")}
 document.addEventListener("keydown",e=>{if(e.key==="Escape"){const z=document.querySelector("#zbox");if(z)z.classList.remove("open","z")}});
-function openAdmin(){const m=$("#em");m.innerHTML='<div class="card"><h3 style="font-size:24px">Admin sign in</h3><p style="color:var(--mut);font-size:14px;margin-top:4px">Use the email that was added as an admin, and your own site password.</p><label>Email</label><input id="aem" type="email" autocomplete="username"><label>Password</label><input id="apw" type="password" autocomplete="current-password"><div class="foot"><button class="btn pri" id="alg">Sign in</button><button class="btn" id="asu">Create my admin account</button><button class="btn" id="acl"><i class="le">Cancel</i><i class="la">إلغاء</i></button></div><p id="ale" style="color:#f87171;font-size:13px;margin-top:10px"></p></div>';
+function openAdmin(){if(!gateOk){openGate();return}const m=$("#em");m.innerHTML='<div class="card"><h3 style="font-size:24px">Admin sign in</h3><p style="color:var(--mut);font-size:14px;margin-top:4px">Use the email that was added as an admin, and your own site password.</p><label>Email</label><input id="aem" type="email" autocomplete="username"><label>Password</label><input id="apw" type="password" autocomplete="current-password"><div class="foot"><button class="btn pri" id="alg">Sign in</button><button class="btn" id="asu">Create my admin account</button><button class="btn" id="acl"><i class="le">Cancel</i><i class="la">إلغاء</i></button></div><p id="ale" style="color:#f87171;font-size:13px;margin-top:10px"></p></div>';
 m.classList.add("open");const close=()=>m.classList.remove("open");m.onclick=e=>{if(e.target===m)close()};$("#acl").onclick=close;
 const msg=(t,bad)=>{$("#ale").textContent=t;$("#ale").style.color=bad?"#f87171":""};
 const run=async mode=>{const email=$("#aem").value.trim().toLowerCase(),pw=$("#apw").value;if(!email||pw.length<8){msg("Enter your email and a password of 8+ characters.",1);return}msg("Working...");
@@ -585,12 +585,14 @@ $("#mn").onclick=e=>{e.stopPropagation();const m=$("#mnp");m.classList.toggle("o
 /* Hidden admin gate: step 1 passcode (a screen only; the page holds a salted hash), then the normal admin sign-in checked on the server. */
 const GATE={s:"h+HHc2Tp2StnSvNa908XiQ==",h:"1YIu2MMm/eQmJQqfP1iFBDCHhutcnBg/v991GTF0Uho=",n:150000};
 async function gateHash(p){const k=await crypto.subtle.importKey("raw",new TextEncoder().encode(p),"PBKDF2",false,["deriveBits"]);const b=await crypto.subtle.deriveBits({name:"PBKDF2",salt:Uint8Array.from(atob(GATE.s),c=>c.charCodeAt(0)),iterations:GATE.n,hash:"SHA-256"},k,256);return btoa(String.fromCharCode.apply(null,new Uint8Array(b)))}
+let gateOk=false;
+function enterAdmin(){if(!gateOk){openGate();return}if(admin&&isAdm){openAdminView();return}openAdmin()}
 function openGate(){const m=$("#em");m.innerHTML='<div class="card"><h3 style="font-size:24px"><i class="le">Passcode</i><i class="la">رمز الدخول</i></h3><label><i class="le">Passcode</i><i class="la">الرمز</i></label><input id="gpc" type="password" autocomplete="off" autocapitalize="off"><div class="foot"><button class="btn pri" id="gok"><i class="le">Continue</i><i class="la">متابعة</i></button><button class="btn" id="gcl"><i class="le">Cancel</i><i class="la">إلغاء</i></button></div><p id="gms" style="color:#f87171;font-size:13px;margin-top:10px"></p></div>';
 m.classList.add("open");const close=()=>m.classList.remove("open");m.onclick=e=>{if(e.target===m)close()};$("#gcl").onclick=close;
-const go=async()=>{const v=$("#gpc").value;if(!v)return;$("#gms").textContent="...";let ok=false;try{ok=(await gateHash(v))===GATE.h}catch(e){}if(ok){close();openAdmin()}else{await new Promise(r=>setTimeout(r,700));$("#gms").textContent=jp("Incorrect.","غير صحيح")}};
+const go=async()=>{const v=$("#gpc").value;if(!v)return;$("#gms").textContent="...";let ok=false;try{ok=(await gateHash(v))===GATE.h}catch(e){}if(ok){gateOk=true;close();if(admin&&isAdm)openAdminView();else openAdmin()}else{await new Promise(r=>setTimeout(r,700));$("#gms").textContent=jp("Incorrect.","غير صحيح")}};
 $("#gok").onclick=go;$("#gpc").onkeydown=e=>{if(e.key==="Enter")go()};setTimeout(()=>$("#gpc").focus(),50)}
 $("#mnx").onclick=()=>{$("#mnp").classList.remove("open");admin?openAdminView():openGate()};
-$("#mna").onclick=()=>{$("#mnp").classList.remove("open");admin?openAdminView():openAdmin()};$("#fadm").onclick=openAdmin;
+$("#mna").onclick=()=>{$("#mnp").classList.remove("open");enterAdmin()};$("#fadm").onclick=enterAdmin;
 $("#mnsv").onclick=()=>{$("#mnp").classList.remove("open");saveAll().then(()=>{toast(admin&&isAdm?jp("Saved for everyone","تم الحفظ للجميع"):jp("Saved on this device","تم الحفظ على هذا الجهاز"));dash()})};
 $$(".mnav").forEach(b=>b.onclick=()=>{$("#mnp").classList.remove("open");const t=document.querySelector(b.dataset.go);if(t)t.scrollIntoView({behavior:"smooth"});});
 document.addEventListener("click",e=>{if(!e.target.closest(".mnu")&&!e.target.closest("#mn"))$("#mnp").classList.remove("open")});
@@ -763,8 +765,8 @@ $("#csv").onclick=async()=>{F.forEach(([k])=>{SITE[k]=$("#cf-"+k).value.trim()})
 $("#eb").onclick=()=>setEdit(!editing);
 $("#ebtn").onclick=()=>setEdit(false);
 $("#eset").onclick=openSettings;
-$("#epub").onclick=()=>{if(admin&&isAdm){saveAll().then(()=>{toast(jp("Saved for everyone","تم الحفظ للجميع"));dash()})}else openAdmin()};
-(async()=>{applyCopy();if(LOCAL_DRAFT){items=LD;shop();renderCart();lookPanel();await loadTest()}else{await loadStore()}if(sess){await checkAdmin();if(isAdm)admin=true}dash();setEStatus();if(location.hash=="#admin"){if(admin)openAdminView();else openAdmin()}})();
+$("#epub").onclick=()=>{if(admin&&isAdm){saveAll().then(()=>{toast(jp("Saved for everyone","تم الحفظ للجميع"));dash()})}else enterAdmin()};
+(async()=>{applyCopy();if(LOCAL_DRAFT){items=LD;shop();renderCart();lookPanel();await loadTest()}else{await loadStore()}if(sess){await checkAdmin();if(isAdm)admin=true}dash();setEStatus();if(location.hash=="#admin"){enterAdmin()}})();
 shop();renderCart();lookPanel();lookbook();
 const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");io.unobserve(e.target)}}),{threshold:.12});
 $$(".rv").forEach(e=>io.observe(e));

@@ -920,7 +920,7 @@ const cloth=document.getElementById("s3cloth");
 cloth.innerHTML=grp("Pullovers","بولوفرات",[4,6,7,8])+grp("T-shirts","تيشيرتات",[2,10])+grp("Pants","بناطيل",[5,11]);
 document.getElementById("s3accgrid").innerHTML=[3,9].map(i=>card3(S3[i],i)).join("");
 document.getElementById("s3perfgrid").innerHTML=[0,1].map(i=>card3(S3[i],i)).join("");
-document.querySelector(".wrap").addEventListener("click",e=>{const c=e.target.closest("[data-s3]");if(c)openS3(+c.dataset.s3)});
+document.addEventListener("click",e=>{const c=e.target.closest("[data-s3]");if(c)openS3(+c.dataset.s3)});
 })();
 </script>
 </body></html>

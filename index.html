@@ -796,16 +796,48 @@ const S2R=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
 const S2N=(pre,idx,def,over)=>idx.map(i=>({en:""+i,ar:""+i,img:"assets/"+pre+"-"+i+".png",sizes:over[i]||def}));
 const S2=[
 {n:"WEAir",p:"LE 600.00",c:[{en:"White",ar:"أبيض",img:"assets/wear-white.png",sizes:S2R(41,45)},{en:"Black",ar:"أسود",img:"assets/wear-black.png",sizes:S2R(41,45)}]},
-{n:"Speed",p:"LE 650.00",c:S2N("speed",[1,2,3,4,5,6,7,8,9],S2R(41,45),{1:S2R(41,44),3:S2R(41,42),5:S2R(41,44)})},
-{n:"Blocky",p:"LE 850.00",c:S2N("blocky",[1,2,3,4,5,6,7,8,9,10],S2R(41,45),{})},
+{n:"Speed",p:"LE 650.00",c:[
+{en:"Black / White",ar:"أسود - أبيض",img:"assets/speed-1.png",sizes:S2R(41,44)},
+{en:"Beige / Black",ar:"بيج - أسود",img:"assets/speed-2.png",sizes:S2R(41,45)},
+{en:"White / Grey",ar:"أبيض - رمادي",img:"assets/speed-3.png",sizes:S2R(41,42)},
+{en:"Beige / Olive",ar:"بيج - زيتي",img:"assets/speed-4.png",sizes:S2R(41,45)},
+{en:"White / Black",ar:"أبيض - أسود",img:"assets/speed-5.png",sizes:S2R(41,44)},
+{en:"White / Silver",ar:"أبيض - فضي",img:"assets/speed-6.png",sizes:S2R(41,45)},
+{en:"White / Orange, black sole",ar:"أبيض - برتقالي بنعل أسود",img:"assets/speed-7.png",sizes:S2R(41,45)},
+{en:"Beige / Gold",ar:"بيج - ذهبي",img:"assets/speed-8.png",sizes:S2R(41,45)},
+{en:"White / Orange, white sole",ar:"أبيض - برتقالي بنعل أبيض",img:"assets/speed-9.png",sizes:S2R(41,45)}]},
+{n:"Blocky",p:"LE 850.00",c:[
+{en:"Black",ar:"أسود",img:"assets/blocky-1.png",sizes:S2R(41,45)},
+{en:"Brown, panelled upper",ar:"بني - وش مقسّم",img:"assets/blocky-2.png",sizes:S2R(41,45)},
+{en:"Black, panelled upper",ar:"أسود - وش مقسّم",img:"assets/blocky-3.png",sizes:S2R(41,45)},
+{en:"Havan, panelled upper",ar:"هافان - وش مقسّم",img:"assets/blocky-4.png",sizes:S2R(41,45)},
+{en:"Dark olive",ar:"زيتي غامق",img:"assets/blocky-5.png",sizes:S2R(41,45)},
+{en:"Havan",ar:"هافان",img:"assets/blocky-6.png",sizes:S2R(41,45)},
+{en:"Beige",ar:"بيج",img:"assets/blocky-7.png",sizes:S2R(41,45)},
+{en:"Olive, zip",ar:"زيتي بسوستة",img:"assets/blocky-8.png",sizes:S2R(41,45)},
+{en:"Brown, zip",ar:"بني بسوستة",img:"assets/blocky-9.png",sizes:S2R(41,45)},
+{en:"Havan, zip",ar:"هافان بسوستة",img:"assets/blocky-10.png",sizes:S2R(41,45)}]},
 {n:"HM",p:"LE 650.00",v:"assets/hm.mp4",c:[{en:"Black",ar:"أسود",img:"assets/hm-1.png",sizes:S2R(41,45)},{en:"Havana",ar:"هافانا",img:"assets/hm-2.png",sizes:S2R(41,45)},{en:"Olive",ar:"زيتي",img:"assets/hm-3.png",sizes:S2R(41,45)},{en:"Dark brown",ar:"بني غامق",img:"assets/hm-4.png",sizes:S2R(41,45)}]},
-{n:"OREO",p:"LE 850.00",c:S2N("oreo",[1,2,3,4,5,6],S2R(45,49),{1:S2R(41,49)})},
+{n:"OREO",p:"LE 850.00",c:[
+{en:"Silver / Grey",ar:"فضي - رمادي",img:"assets/oreo-1.png",sizes:S2R(41,49)},
+{en:"Black, gold mark",ar:"أسود بعلامة ذهبية",img:"assets/oreo-2.png",sizes:S2R(45,49)},
+{en:"White",ar:"أبيض",img:"assets/oreo-3.png",sizes:S2R(45,49)},
+{en:"Black",ar:"أسود",img:"assets/oreo-4.png",sizes:S2R(45,49)},
+{en:"White / Silver",ar:"أبيض - فضي",img:"assets/oreo-5.png",sizes:S2R(45,49)},
+{en:"Black / Silver",ar:"أسود - فضي",img:"assets/oreo-6.png",sizes:S2R(45,49)}]},
 {n:"AMAX",p:"LE 850.00",v:"assets/amax.mp4",c:[{en:"White",ar:"أبيض",img:"assets/amax-1.png",sizes:[41,42,44]},{en:"Black/Red",ar:"أسود/أحمر",img:"assets/amax-2.png",sizes:S2R(41,45)}]},
 {n:"PLT",p:"LE 800.00",v:"assets/plt.mp4",c:[{en:"White",ar:"أبيض",img:"assets/plt-1.png",sizes:[43,44,45]},{en:"Black/White sole",ar:"أسود بنعل أبيض",img:"assets/plt-2.png",sizes:S2R(41,45)}]},
 {n:"Chunky",p:"LE 850.00",v:"assets/chunky.mp4",c:[{en:"Black glossy",ar:"أسود لامع",img:"assets/chunky-01.png",sizes:S2R(41,45)},{en:"Olive",ar:"زيتي",img:"assets/chunky-02.png",sizes:S2R(41,45)},{en:"Brown",ar:"بني",img:"assets/chunky-03.png",sizes:S2R(41,45)},{en:"Black suede",ar:"أسود شمواه",img:"assets/chunky-04.png",sizes:S2R(41,45)},{en:"Beige",ar:"بيج",img:"assets/chunky-05.png",sizes:S2R(41,45)},{en:"Camel",ar:"جملي",img:"assets/chunky-06.png",sizes:S2R(41,45)}]},
 {n:"SW",p:"LE 640.00",c:[{en:"Beige",ar:"بيج",img:"assets/sw-01.png",sizes:S2R(41,45)},{en:"Black",ar:"أسود",img:"assets/sw-02.png",sizes:S2R(41,45)},{en:"Grey-blue",ar:"رمادي مزرق",img:"assets/sw-03.png",sizes:S2R(41,45)},{en:"Havana",ar:"هافانا",img:"assets/sw-04.png",sizes:S2R(41,45)},{en:"Brown",ar:"بني",img:"assets/sw-05.png",sizes:S2R(41,45)}]},
 {n:"OKA",p:"LE 750.00",c:[{en:"White",ar:"أبيض",img:"assets/oka-1.png",sizes:S2R(41,45)},{en:"Black",ar:"أسود",img:"assets/oka-2.png",sizes:S2R(41,45)},{en:"Beige",ar:"بيج",img:"assets/oka-3.png",sizes:S2R(41,45)},{en:"Grey",ar:"رمادي",img:"assets/oka-4.png",sizes:S2R(41,45)},{en:"Navy",ar:"كحلي",img:"assets/oka-5.png",sizes:S2R(41,45)},{en:"Black/White sole",ar:"أسود بنعل أبيض",img:"assets/oka-6.png",sizes:S2R(41,45)}]},
-{n:"BOA",p:"LE 900.00",v:"assets/boa.mp4",c:S2N("boa",[1,2,4,5,6,7,8],[],{1:[41],2:[41,42,44],4:[42],5:[41,42,43],6:[41,42],7:[41,42,44],8:[41]})},
+{n:"BOA",p:"LE 900.00",v:"assets/boa.mp4",c:[
+{en:"White / Olive",ar:"أبيض - زيتي",img:"assets/boa-1.png",sizes:[41]},
+{en:"Black",ar:"أسود",img:"assets/boa-2.png",sizes:[41,42,44]},
+{en:"Black, white sole",ar:"أسود بنعل أبيض",img:"assets/boa-4.png",sizes:[42]},
+{en:"Black / White / Silver",ar:"أسود - أبيض - فضي",img:"assets/boa-5.png",sizes:[41,42,43]},
+{en:"Black, mesh upper",ar:"أسود - وش شبك",img:"assets/boa-6.png",sizes:[41,42]},
+{en:"Black / White / Grey",ar:"أسود - أبيض - رمادي",img:"assets/boa-7.png",sizes:[41,42,44]},
+{en:"White / Orange",ar:"أبيض - برتقالي",img:"assets/boa-8.png",sizes:[41]}]},
 {n:"FatSamba",p:"LE 300.00",c:[{en:"Black",ar:"أسود",img:"assets/fatsamba-1.png",sizes:[41,42,44,45]}]},
 {n:"CAMPUS01 Men",p:"LE 450.00",mto:1,c:[{en:"Black/White stripes",ar:"أسود بخطوط بيضاء",img:"assets/campus-men-1.png",sizes:S2R(41,45)}]},
 {n:"CAMPUS01 Women",p:"LE 450.00",mto:1,c:[{en:"Black/White stripes",ar:"أسود بخطوط بيضاء",img:"assets/campus-women-1.png",sizes:[37,38,39,40,41]}]},
@@ -815,7 +847,7 @@ const S2=[
 function openS2(i){const p=S2[i];if(!p)return;let ci=0,si=-1,mode="img";
 const m=document.getElementById("md");
 const allSizes=[...new Set([].concat(...p.c.map(c=>c.sizes)))].sort((a,b)=>a-b);
-m.innerHTML=`<button class="ib x" data-close2>✕</button><div class="mdsc"><div class="mg"><div class="tilt"><div class="thstrip" id="ths"><span id="thp" style="display:contents"></span></div><div class="ti" id="ti"></div></div><div class="mi"><span class="tag"><i class="le">Store Number 2</i><i class="la">ستور نمبر 2</i></span><h2>${p.n}</h2><small style="color:var(--mut)"><i class="le">Colour</i><i class="la">اللون</i></small><div class="sz" id="s2cols">${p.c.map((c,j)=>`<button type="button" class="${j==0?"on":""}" data-c="${j}"><i class="le">${c.en}</i><i class="la">${c.ar}</i></button>`).join("")}</div><small style="color:var(--mut)"><i class="le">Size</i><i class="la">المقاس</i></small><div class="sz" id="s2szs">${allSizes.map(s=>`<button type="button" data-s="${s}">${s}</button>`).join("")}</div>${p.mto?`<small style="color:var(--mut)"><i class="le">Made to order</i><i class="la">حسب الطلب</i></small>`:""}<div class="pr">${p.p}</div><button class="btn wapp" style="width:100%;justify-content:center;margin-top:12px" id="s2wa"><i class="le">Order on WhatsApp</i><i class="la">اطلب على واتساب</i></button></div></div></div>`;
+m.innerHTML=`<button class="ib x" data-close2>✕</button><div class="mdsc"><div class="mg"><div class="tilt"><div class="thstrip" id="ths"><span id="thp" style="display:contents"></span></div><div class="ti" id="ti"></div></div><div class="mi"><span class="tag"><i class="le">Store Number 2</i><i class="la">ستور نمبر 2</i></span><h2>${p.n}</h2><small style="color:var(--mut)"><i class="le">Colour</i><i class="la">اللون</i></small><div class="sz" id="s2cols">${p.c.map((c,j)=>`<button type="button" class="${j==0?"on":""}" data-c="${j}"><i class="le">${c.en}</i><i class="la">${c.ar}</i></button>`).join("")}</div><small style="color:var(--mut)"><i class="le">Size</i><i class="la">المقاس</i></small><div class="sz" id="s2szs">${allSizes.map(s=>`<button type="button" data-s="${s}">${s}</button>`).join("")}</div>${p.mto?`<small style="color:var(--mut)"><i class="le">Made to order</i><i class="la">حسب الطلب</i></small>`:""}<div class="pr">${p.p}</div>${p.v?`<button class="btn" style="width:100%;justify-content:center;margin-top:8px" id="s2vid">▶ <i class="le">Watch the video</i><i class="la">شاهد الفيديو</i></button>`:""}<button class="btn wapp" style="width:100%;justify-content:center;margin-top:12px" id="s2wa"><i class="le">Order on WhatsApp</i><i class="la">اطلب على واتساب</i></button></div></div></div>`;
 const ti=m.querySelector("#ti");
 const show=()=>{if(mode=="vid"&&p.v){ti.innerHTML=`<video class="s2v" src="${p.v}" controls playsinline preload="metadata"></video>`}else{ti.innerHTML=`<img class="s2i" src="${p.c[ci].img}" alt="${p.n}"><div class="gl"></div>`}};
 const refresh=()=>{const c=p.c[ci];
@@ -832,6 +864,7 @@ thp.querySelectorAll("[data-t]").forEach(b=>b.onclick=()=>{const t=b.dataset.t;t
 thp.querySelector('[data-t="0"]').classList.add("on");
 m.querySelectorAll("#s2cols [data-c]").forEach(b=>b.onclick=()=>{ci=+b.dataset.c;mode="img";thp.querySelectorAll("[data-t]").forEach(x=>x.classList.toggle("on",x.dataset.t==String(ci)));refresh();show()});
 m.querySelectorAll("#s2szs [data-s]").forEach(b=>b.onclick=()=>{if(b.disabled)return;const s=+b.dataset.s;si=(si==s?-1:s);refresh()});
+const vb=m.querySelector("#s2vid");if(vb)vb.onclick=()=>{mode="vid";thp.querySelectorAll("[data-t]").forEach(x=>x.classList.toggle("on",x.dataset.t=="v"));show()};
 refresh();show();
 m.classList.add("open");document.getElementById("ov").classList.add("open");m.querySelector("[data-close2]").onclick=()=>{m.classList.remove("open");document.getElementById("ov").classList.remove("open")};
 const iv=setInterval(()=>{if(!m.classList.contains("open")){const v=m.querySelector("video");if(v)v.pause();clearInterval(iv)}},400)}

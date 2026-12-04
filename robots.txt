@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-Sitemap: https://shadowstore.qd.je/sitemap.xml
+Sitemap: https://hustleup-studio.github.io/shadowstore-eg/sitemap.xml

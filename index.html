@@ -798,8 +798,8 @@ const s3n=p=>p.ar+" | "+p.en;
 const S2R=(a,b)=>{const r=[];for(let i=a;i<=b;i++)r.push(i);return r};
 const S2N=(pre,idx,def,over)=>idx.map(i=>({en:""+i,ar:""+i,img:"assets/"+pre+"-"+i+".webp",sizes:over[i]||def}));
 const S2=[
-{n:"WEAir",p:"LE 600.00",c:[{en:"White",ar:"أبيض",img:"assets/wear-white.webp",sizes:S2R(41,45)},{en:"Black",ar:"أسود",img:"assets/wear-black.webp",sizes:S2R(41,45)}]},
-{n:"Speed",p:"LE 650.00",c:[
+{n:"WEAir",p:"LE 700.00",c:[{en:"White",ar:"أبيض",img:"assets/wear-white.webp",sizes:S2R(41,45)},{en:"Black",ar:"أسود",img:"assets/wear-black.webp",sizes:S2R(41,45)}]},
+{n:"Speed",p:"LE 750.00",c:[
 {en:"Black / White",ar:"أسود - أبيض",img:"assets/speed-1.webp",sizes:S2R(41,44)},
 {en:"Beige / Black",ar:"بيج - أسود",img:"assets/speed-2.webp",sizes:S2R(41,45)},
 {en:"White / Grey",ar:"أبيض - رمادي",img:"assets/speed-3.webp",sizes:S2R(41,42)},
@@ -809,7 +809,7 @@ const S2=[
 {en:"White / Orange, black sole",ar:"أبيض - برتقالي بنعل أسود",img:"assets/speed-7.webp",sizes:S2R(41,45)},
 {en:"Beige / Gold",ar:"بيج - ذهبي",img:"assets/speed-8.webp",sizes:S2R(41,45)},
 {en:"White / Orange, white sole",ar:"أبيض - برتقالي بنعل أبيض",img:"assets/speed-9.webp",sizes:S2R(41,45)}]},
-{n:"Blocky",p:"LE 850.00",c:[
+{n:"Blocky",p:"LE 950.00",c:[
 {en:"Black",ar:"أسود",img:"assets/blocky-1.webp",sizes:S2R(41,45)},
 {en:"Brown, panelled upper",ar:"بني - وش مقسّم",img:"assets/blocky-2.webp",sizes:S2R(41,45)},
 {en:"Black, panelled upper",ar:"أسود - وش مقسّم",img:"assets/blocky-3.webp",sizes:S2R(41,45)},
@@ -820,20 +820,20 @@ const S2=[
 {en:"Olive, zip",ar:"زيتي بسوستة",img:"assets/blocky-8.webp",sizes:S2R(41,45)},
 {en:"Brown, zip",ar:"بني بسوستة",img:"assets/blocky-9.webp",sizes:S2R(41,45)},
 {en:"Havan, zip",ar:"هافان بسوستة",img:"assets/blocky-10.webp",sizes:S2R(41,45)}]},
-{n:"HM",p:"LE 650.00",v:"assets/hm.mp4",c:[{en:"Black",ar:"أسود",img:"assets/hm-1.webp",sizes:S2R(41,45)},{en:"Havana",ar:"هافانا",img:"assets/hm-2.webp",sizes:S2R(41,45)},{en:"Olive",ar:"زيتي",img:"assets/hm-3.webp",sizes:S2R(41,45)},{en:"Dark brown",ar:"بني غامق",img:"assets/hm-4.webp",sizes:S2R(41,45)}]},
-{n:"OREO",p:"LE 850.00",c:[
+{n:"HM",p:"LE 750.00",v:"assets/hm.mp4",c:[{en:"Black",ar:"أسود",img:"assets/hm-1.webp",sizes:S2R(41,45)},{en:"Havana",ar:"هافانا",img:"assets/hm-2.webp",sizes:S2R(41,45)},{en:"Olive",ar:"زيتي",img:"assets/hm-3.webp",sizes:S2R(41,45)},{en:"Dark brown",ar:"بني غامق",img:"assets/hm-4.webp",sizes:S2R(41,45)}]},
+{n:"OREO",p:"LE 950.00",c:[
 {en:"Silver / Grey",ar:"فضي - رمادي",img:"assets/oreo-1.webp",sizes:S2R(41,49)},
 {en:"Black, gold mark",ar:"أسود بعلامة ذهبية",img:"assets/oreo-2.webp",sizes:S2R(45,49)},
 {en:"White",ar:"أبيض",img:"assets/oreo-3.webp",sizes:S2R(45,49)},
 {en:"Black",ar:"أسود",img:"assets/oreo-4.webp",sizes:S2R(45,49)},
 {en:"White / Silver",ar:"أبيض - فضي",img:"assets/oreo-5.webp",sizes:S2R(45,49)},
 {en:"Black / Silver",ar:"أسود - فضي",img:"assets/oreo-6.webp",sizes:S2R(45,49)}]},
-{n:"AMAX",p:"LE 850.00",v:"assets/amax.mp4",c:[{en:"White",ar:"أبيض",img:"assets/amax-1.webp",sizes:[41,42,44]},{en:"Black/Red",ar:"أسود/أحمر",img:"assets/amax-2.webp",sizes:S2R(41,45)}]},
-{n:"PLT",p:"LE 800.00",v:"assets/plt.mp4",c:[{en:"White",ar:"أبيض",img:"assets/plt-1.webp",sizes:[43,44,45]},{en:"Black/White sole",ar:"أسود بنعل أبيض",img:"assets/plt-2.webp",sizes:S2R(41,45)}]},
-{n:"Chunky",p:"LE 850.00",v:"assets/chunky.mp4",c:[{en:"Black glossy",ar:"أسود لامع",img:"assets/chunky-01.webp",sizes:S2R(41,45)},{en:"Olive",ar:"زيتي",img:"assets/chunky-02.webp",sizes:S2R(41,45)},{en:"Brown",ar:"بني",img:"assets/chunky-03.webp",sizes:S2R(41,45)},{en:"Black suede",ar:"أسود شمواه",img:"assets/chunky-04.webp",sizes:S2R(41,45)},{en:"Beige",ar:"بيج",img:"assets/chunky-05.webp",sizes:S2R(41,45)},{en:"Camel",ar:"جملي",img:"assets/chunky-06.webp",sizes:S2R(41,45)}]},
-{n:"SW",p:"LE 640.00",c:[{en:"Beige",ar:"بيج",img:"assets/sw-01.webp",sizes:S2R(41,45)},{en:"Black",ar:"أسود",img:"assets/sw-02.webp",sizes:S2R(41,45)},{en:"Grey-blue",ar:"رمادي مزرق",img:"assets/sw-03.webp",sizes:S2R(41,45)},{en:"Havana",ar:"هافانا",img:"assets/sw-04.webp",sizes:S2R(41,45)},{en:"Brown",ar:"بني",img:"assets/sw-05.webp",sizes:S2R(41,45)}]},
-{n:"OKA",p:"LE 750.00",c:[{en:"White",ar:"أبيض",img:"assets/oka-1.webp",sizes:S2R(41,45)},{en:"Black",ar:"أسود",img:"assets/oka-2.webp",sizes:S2R(41,45)},{en:"Beige",ar:"بيج",img:"assets/oka-3.webp",sizes:S2R(41,45)},{en:"Grey",ar:"رمادي",img:"assets/oka-4.webp",sizes:S2R(41,45)},{en:"Navy",ar:"كحلي",img:"assets/oka-5.webp",sizes:S2R(41,45)},{en:"Black/White sole",ar:"أسود بنعل أبيض",img:"assets/oka-6.webp",sizes:S2R(41,45)}]},
-{n:"BOA",p:"LE 900.00",v:"assets/boa.mp4",c:[
+{n:"AMAX",p:"LE 950.00",v:"assets/amax.mp4",c:[{en:"White",ar:"أبيض",img:"assets/amax-1.webp",sizes:[41,42,44]},{en:"Black/Red",ar:"أسود/أحمر",img:"assets/amax-2.webp",sizes:S2R(41,45)}]},
+{n:"PLT",p:"LE 900.00",v:"assets/plt.mp4",c:[{en:"White",ar:"أبيض",img:"assets/plt-1.webp",sizes:[43,44,45]},{en:"Black/White sole",ar:"أسود بنعل أبيض",img:"assets/plt-2.webp",sizes:S2R(41,45)}]},
+{n:"Chunky",p:"LE 950.00",v:"assets/chunky.mp4",c:[{en:"Black glossy",ar:"أسود لامع",img:"assets/chunky-01.webp",sizes:S2R(41,45)},{en:"Olive",ar:"زيتي",img:"assets/chunky-02.webp",sizes:S2R(41,45)},{en:"Brown",ar:"بني",img:"assets/chunky-03.webp",sizes:S2R(41,45)},{en:"Black suede",ar:"أسود شمواه",img:"assets/chunky-04.webp",sizes:S2R(41,45)},{en:"Beige",ar:"بيج",img:"assets/chunky-05.webp",sizes:S2R(41,45)},{en:"Camel",ar:"جملي",img:"assets/chunky-06.webp",sizes:S2R(41,45)}]},
+{n:"SW",p:"LE 740.00",c:[{en:"Beige",ar:"بيج",img:"assets/sw-01.webp",sizes:S2R(41,45)},{en:"Black",ar:"أسود",img:"assets/sw-02.webp",sizes:S2R(41,45)},{en:"Grey-blue",ar:"رمادي مزرق",img:"assets/sw-03.webp",sizes:S2R(41,45)},{en:"Havana",ar:"هافانا",img:"assets/sw-04.webp",sizes:S2R(41,45)},{en:"Brown",ar:"بني",img:"assets/sw-05.webp",sizes:S2R(41,45)}]},
+{n:"OKA",p:"LE 800.00",c:[{en:"White",ar:"أبيض",img:"assets/oka-1.webp",sizes:S2R(41,45)},{en:"Black",ar:"أسود",img:"assets/oka-2.webp",sizes:S2R(41,45)},{en:"Beige",ar:"بيج",img:"assets/oka-3.webp",sizes:S2R(41,45)},{en:"Grey",ar:"رمادي",img:"assets/oka-4.webp",sizes:S2R(41,45)},{en:"Navy",ar:"كحلي",img:"assets/oka-5.webp",sizes:S2R(41,45)},{en:"Black/White sole",ar:"أسود بنعل أبيض",img:"assets/oka-6.webp",sizes:S2R(41,45)}]},
+{n:"BOA",p:"LE 1000.00",v:"assets/boa.mp4",c:[
 {en:"White / Olive",ar:"أبيض - زيتي",img:"assets/boa-1.webp",sizes:[41]},
 {en:"Black",ar:"أسود",img:"assets/boa-2.webp",sizes:[41,42,44]},
 {en:"Black, white sole",ar:"أسود بنعل أبيض",img:"assets/boa-4.webp",sizes:[42]},
@@ -841,11 +841,11 @@ const S2=[
 {en:"Black, mesh upper",ar:"أسود - وش شبك",img:"assets/boa-6.webp",sizes:[41,42]},
 {en:"Black / White / Grey",ar:"أسود - أبيض - رمادي",img:"assets/boa-7.webp",sizes:[41,42,44]},
 {en:"White / Orange",ar:"أبيض - برتقالي",img:"assets/boa-8.webp",sizes:[41]}]},
-{n:"FatSamba",p:"LE 300.00",c:[{en:"Black",ar:"أسود",img:"assets/fatsamba-1.webp",sizes:[41,42,44,45]}]},
-{n:"CAMPUS01 Men",p:"LE 450.00",mto:1,c:[{en:"Black/White stripes",ar:"أسود بخطوط بيضاء",img:"assets/campus-men-1.webp",sizes:S2R(41,45)}]},
-{n:"CAMPUS01 Women",p:"LE 450.00",mto:1,c:[{en:"Black/White stripes",ar:"أسود بخطوط بيضاء",img:"assets/campus-women-1.webp",sizes:[37,38,39,40,41]}]},
-{n:"GAFA12",p:"LE 400.00",c:[{en:"Black/Red",ar:"أسود - أحمر",img:"assets/gafa-1.webp",sizes:[41,42,44]}]},
-{n:"PF",p:"LE 1000.00",c:[{en:"Black/Gold",ar:"أسود/دهبي",img:"assets/pf-1.webp",sizes:[41,43,44]},{en:"White/Blue",ar:"أبيض/أزرق",img:"assets/pf-2.webp",sizes:[41,43,44]},{en:"White/Grey",ar:"أبيض/رمادي",img:"assets/pf-3.webp",sizes:[41,43,44]}]}
+{n:"FatSamba",p:"LE 450.00",c:[{en:"Black",ar:"أسود",img:"assets/fatsamba-1.webp",sizes:[41,42,44,45]}]},
+{n:"CAMPUS01 Men",p:"LE 600.00",mto:1,c:[{en:"Black/White stripes",ar:"أسود بخطوط بيضاء",img:"assets/campus-men-1.webp",sizes:S2R(41,45)}]},
+{n:"CAMPUS01 Women",p:"LE 600.00",mto:1,c:[{en:"Black/White stripes",ar:"أسود بخطوط بيضاء",img:"assets/campus-women-1.webp",sizes:[37,38,39,40,41]}]},
+{n:"GAFA12",p:"LE 450.00",c:[{en:"Black/Red",ar:"أسود - أحمر",img:"assets/gafa-1.webp",sizes:[41,42,44]}]},
+{n:"PF",p:"LE 1100.00",c:[{en:"Black/Gold",ar:"أسود/دهبي",img:"assets/pf-1.webp",sizes:[41,43,44]},{en:"White/Blue",ar:"أبيض/أزرق",img:"assets/pf-2.webp",sizes:[41,43,44]},{en:"White/Grey",ar:"أبيض/رمادي",img:"assets/pf-3.webp",sizes:[41,43,44]}]}
 ];
 const DSC3=[[["Unisex eau de parfum, Khamrah by Lattafa.", "Sweet oriental scent: cinnamon, cardamom and ginger, with a vanilla and musk base."], ["عطر يونيسكس أو دو بارفان، خمرة من لطافة.", "شرقي حلو: قرفة وهيل وزنجبيل، وقاعدة من الفانيليا والمسك."]], [["Unisex parfum, Terroni by Orto Parisi, 50 ml.", "Woody oriental scent: smoky, earthy notes with raspberry and birch wood."], ["عطر يونيسكس بارفان، تيروني من Orto Parisi، 50 مل.", "شرقي خشبي: نوتات دخانية وترابية مع توت العليق وخشب البتولا."]], [["Women's oversized tee in soft ice-cotton fabric, with wide sleeves.", "Sizes S+M (55 to 75 kg) and L+XL (80 to 100 kg). Size chart is the last photo."], ["تيشيرت أوفرسايز حريمي من قماش قطن آيس ناعم، بأكمام واسعة.", "المقاسات: S+M للوزن 55 إلى 75 كجم، وL+XL من 80 إلى 100 كجم. جدول المقاسات في آخر صورة."]], [["Set of 2 elastic belts with no buckle, metal hook and velcro strap.", "Adjustable, no sewing needed. Fits jeans and fabric pants, for men and women."], ["طقم حزامين مطاط بدون إبزيم، بخطاف معدني وفيلكرو.", "بيتظبط على المقاس من غير خياطة، وينفع للجينز وبناطيل القماش، رجالي وحريمي."]], [["Women's imported oversized knit pullover in thick, soft, warm knit.", "One size, fits up to 85 kg."], ["بلوفر تريكو أوفرسايز حريمي مستورد، تريكو تقيل وناعم ودافي.", "مقاس واحد يلبس لحد 85 كجم."]], [["Wide-leg pyjama pants in red and black plaid, with an elastic drawstring waist.", "Soft winter fabric. One size, fits up to 80 kg."], ["بنطلون بيجامة واسع كاروهات أحمر وأسود، بخصر مطاط برباط.", "قماش شتوي ناعم. مقاس واحد يلبس لحد 80 كجم."]], [["Women's striped knit pullover with a polo collar, oversized fit.", "Soft knit with long sleeves. One size, fits up to 85 kg."], ["بلوفر تريكو حريمي مقلم بياقة بولو، بقصة واسعة.", "تريكو ناعم بأكمام طويلة. مقاس واحد يلبس لحد 85 كجم."]], [["Women's winter sweatshirt, round neck, with the PROSECCO MOOD print.", "Soft, comfortable fit. One size, fits up to 80 to 85 kg."], ["سويت شيرت شتوي حريمي برقبة راوند وطبعة PROSECCO MOOD.", "تلبيس مريح وناعم. مقاس واحد يلبس لحد 80 أو 85 كجم."]], [["Women's knit pullover with a cloud print, wide fit and ribbed round collar.", "Thick soft knit. One size, fits up to 80 to 90 kg."], ["بلوفر تريكو حريمي بطبعة سحاب، بقصة واسعة وياقة دائرية مضلعة.", "تريكو تقيل وناعم. مقاس واحد يلبس لحد 80 أو 90 كجم."]], [["Women's winter scarf in soft, warm fur-like fabric.", "Size 180 x 65 cm, with wide tassels at the ends."], ["شال شتوي حريمي من خامة ناعمة ودافية شبه الفرو.", "المقاس 180 × 65 سم، بشراشيب عريضة على الأطراف."]], [["Women's winter shirt in ribbed velvet fabric, comfortable fit.", "One size, fits up to 80 to 85 kg."], ["قميص شتوي حريمي من القطيفة المضلعة، بتلبيس مريح.", "مقاس واحد يلبس لحد 80 أو 85 كجم."]], [["Women's winter 2-piece pyjama set in soft, padded mohair-style fabric.", "Round-neck top with a bow and heart print, plus matching pants. Fits 85 to 110 kg."], ["طقم بيجامة شتوي حريمي قطعتين من موهير ناعم ومبطن.", "توب برقبة مستديرة بنقشة فيونكات وقلوب، مع بنطلون مناسب. يناسب وزن 85 لـ110 كجم."]]];
 const dscHtml=(a,b)=>[0,1].map(i=>`<p class="dsc"><i class="le">${a[i]}</i><i class="la">${b[i]}</i></p>`).join("");

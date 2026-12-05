@@ -546,7 +546,7 @@ $("#tg").onclick=()=>{dark=!dark;theme()};theme();$("#lng").onclick=()=>setLang(
 $("#mq").innerHTML=("<span>SHADOW STORE</span><span>◆</span><span>HOODIES</span><span>◆</span><span>SWEATSHIRTS</span><span>◆</span><span>SWEATPANTS</span><span>◆</span>").repeat(6);
 /* shop */
 function shop(){if(window.stHidden&&window.stHidden(window.__slf))window.__slf=null;const cats=[...CATS,...new Set(items.map(p=>p.cat).filter(c=>!CATS.includes(c)))];
-$("#flt").innerHTML=[["Clothing","الملابس","cat-clothing"],["Shoes","أحذية","s2sec"],["Accessories","اكسسوارات","s3acc"],["Perfumes","بارفان","s3perf"]].map(c=>`<button class="chip" data-t="${c[2]}"><i class="le">${c[0]}</i><i class="la">${c[1]}</i></button>`).join("")+[["1","Store 1","ستور 1"],["2","Store 2","ستور 2"],["3","Store 3","ستور 3"]].filter(s=>!(window.stHidden&&window.stHidden(s[0]))).map(s=>{const SL=window.stNum?window.stNum(s[0]):s[0];return `<button class="chip${window.__slf==s[0]?" on":""}" data-store="${s[0]}"><i class="le">Store ${SL}</i><i class="la">ستور ${SL}</i></button>`}).join("")+'<select id="srtx" class="srt"><option value="f">'+jp("Featured","الأحدث")+'</option><option value="pa">'+jp("Price: low to high","من الأقل للأعلى")+'</option><option value="pd">'+jp("Price: high to low","من الأعلى للأقل")+'</option></select>';$("#srtx").value=SORTV;$("#srtx").onchange=e=>{SORTV=e.target.value;shop()};
+$("#flt").innerHTML=[["Shoes","أحذية","s2sec"],["Accessories","اكسسوارات","s3acc"],["Perfumes","بارفان","s3perf"]].map(c=>`<button class="chip" data-t="${c[2]}"><i class="le">${c[0]}</i><i class="la">${c[1]}</i></button>`).join("")+[["1","Store 1","ستور 1"],["2","Store 2","ستور 2"],["3","Store 3","ستور 3"]].filter(s=>!(window.stHidden&&window.stHidden(s[0]))).map(s=>{const SL=window.stNum?window.stNum(s[0]):s[0];return `<button class="chip${window.__slf==s[0]?" on":""}" data-store="${s[0]}"><i class="le">Store ${SL}</i><i class="la">ستور ${SL}</i></button>`}).join("")+'<select id="srtx" class="srt"><option value="f">'+jp("Featured","الأحدث")+'</option><option value="pa">'+jp("Price: low to high","من الأقل للأعلى")+'</option><option value="pd">'+jp("Price: high to low","من الأعلى للأقل")+'</option></select>';$("#srtx").value=SORTV;$("#srtx").onchange=e=>{SORTV=e.target.value;shop()};
 $$("#flt .chip").forEach(b=>b.onclick=()=>{
 if(b.dataset.store){window.__slf=(window.__slf==b.dataset.store?null:b.dataset.store);shop();return}
 if(window.__slf){window.__slf=null;shop()}
@@ -939,20 +939,24 @@ const cnt=g=>{const n=g.querySelectorAll(".pc").length;return `<i class="le">${n
 function mergeClothing(){
 const grid=document.getElementById("grid");if(!grid)return;
 const hd=document.getElementById("cat-hoodies"),sw=document.getElementById("cat-sweatshirts"),sp=document.getElementById("cat-sweatpants");
-if(!hd||!sp||hd.dataset.merged)return;
+if(!hd||!sp)return;
+/* idempotent: wipe anything a previous pass merged in, so a re-render never duplicates a card */
+var oldTees=document.getElementById("cat-tees");if(oldTees)oldTees.remove();
+document.querySelectorAll("#grid .mclone").forEach(function(c){c.remove()});
+if(hd.dataset.merged)delete hd.dataset.merged;
 const stage=document.getElementById("s3stage");
 const hdG=hd.querySelector(".grid"),spG=sp.querySelector(".grid");
 hd.querySelector(".csh h3").innerHTML=jp2("Hoodies & Pullovers","هوديز وبلوفرات");
 if(sw){[...sw.querySelectorAll(".grid .pc")].forEach(c=>hdG.appendChild(c));sw.remove()}
-stage.querySelectorAll('[data-g="tops"] .pc').forEach(c=>hdG.appendChild(c.cloneNode(true)));
+stage.querySelectorAll('[data-g="tops"] .pc').forEach(c=>{const k=c.cloneNode(true);k.classList.add("mclone");hdG.appendChild(k)});
 hd.querySelector(".csh span").innerHTML=cnt(hdG);
 sp.querySelector(".csh h3").innerHTML=jp2("Pants","بناطيل");
-stage.querySelectorAll('[data-g="pants"] .pc').forEach(c=>spG.appendChild(c.cloneNode(true)));
+stage.querySelectorAll('[data-g="pants"] .pc').forEach(c=>{const k=c.cloneNode(true);k.classList.add("mclone");spG.appendChild(k)});
 sp.querySelector(".csh span").innerHTML=cnt(spG);
 const tees=document.createElement("div");tees.className="csec";tees.id="cat-tees";
 tees.innerHTML=`<div class="csh"><h3>${jp2("T-shirts","تيشيرتات")}</h3><span></span></div><div class="grid"></div>`;
 const tg=tees.querySelector(".grid");
-stage.querySelectorAll('[data-g="tees"] .pc').forEach(c=>tg.appendChild(c.cloneNode(true)));
+stage.querySelectorAll('[data-g="tees"] .pc').forEach(c=>{const k=c.cloneNode(true);k.classList.add("mclone");tg.appendChild(k)});
 tees.querySelector(".csh span").innerHTML=cnt(tg);
 sp.parentNode.insertBefore(tees,sp);
 hd.dataset.merged="1"}
@@ -964,7 +968,7 @@ document.querySelectorAll("#grid .pc").forEach(c=>{if(!c.hasAttribute("data-s3")
 document.querySelectorAll("#grid .csec").forEach(sec=>{const g=sec.querySelector(".grid"),sp=sec.querySelector(".csh span");if(!g||!sp)return;const n=[...g.querySelectorAll(".pc")].filter(c=>c.style.display!="none").length;if(n){sec.style.display="";sp.innerHTML=`<i class="le">${n} items</i><i class="la">${n} قطعة</i>`}else{sec.style.display="none"}})}
 window.__mergeC=()=>{mergeClothing();storeVis();hideS1();stRelabel()};
 let mg=false;
-new MutationObserver(()=>{if(mg)return;mg=true;try{mergeClothing();storeVis();hideS1();stRelabel()}finally{mg=false}}).observe(document.getElementById("grid"),{childList:true});
+
 mergeClothing();storeVis();hideS1();stRelabel();
 setTimeout(stRelabel,300);setTimeout(stRelabel,1500);
 document.addEventListener("click",e=>{const c=e.target.closest("[data-s3]");if(c)openS3(+c.dataset.s3)});

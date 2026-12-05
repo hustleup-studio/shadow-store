@@ -724,7 +724,7 @@ function setLang(l){LANG=l;SV("sh_lang",l);document.documentElement.lang=l;docum
 function applyCopy(){$$("[data-copy]").forEach(e=>{const k=e.dataset.copy;let v=SITE[k];if(COPY_I18N[k]&&(!v||DEFPAT.test(v)))v=COPY_I18N[k][LANG]||COPY_I18N[k].en;if(v)e.textContent=v});
 const n=waDigits(),b=$("#wabtn");if(b){b.style.display=n?"":"none";b.href=n?"https://wa.me/"+n:"#"}
 const w=$("#wanum");if(w)w.textContent=n?"+"+n:(isAdm?"No number set yet. · الرقم غير مضاف بعد. Add one in Edit \u2192 Text & contact.":jp("Ordering by message opens soon.","الطلب بالرسائل قريبًا."));
-document.title=(SITE.brand||"Shadow Store")+" | شادو ستور – هوديز وملابس وكوتشيات – توصيل لكل مصر"}
+document.title=(SITE.brand||"Shadow Store")+" | شادو ستور – كوتشيات وبرفانات وهدوم شتوي وإكسسوارات – توصيل لكل مصر"}
 const PH="data:image/svg+xml;utf8,"+encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="400" height="500"><rect width="400" height="500" fill="#16161e"/><text x="200" y="258" fill="#4b4b5e" font-family="sans-serif" font-size="17" text-anchor="middle">No photo</text></svg>');
 const normU=u=>(u||"").replace(/[?&]v=[^&]*$/,"");
 /* Real photo galleries per product/colour, merged over the DB catalog (no DB write needed) */
@@ -966,11 +966,35 @@ const t=document.getElementById("cat-tees");if(t)t.style.display=(f=="1")?"none"
 function hideS1(){if(!stHidden("1"))return;
 document.querySelectorAll("#grid .pc").forEach(c=>{if(!c.hasAttribute("data-s3"))c.style.display="none"});
 document.querySelectorAll("#grid .csec").forEach(sec=>{const g=sec.querySelector(".grid"),sp=sec.querySelector(".csh span");if(!g||!sp)return;const n=[...g.querySelectorAll(".pc")].filter(c=>c.style.display!="none").length;if(n){sec.style.display="";sp.innerHTML=`<i class="le">${n} items</i><i class="la">${n} قطعة</i>`}else{sec.style.display="none"}})}
-window.__mergeC=()=>{mergeClothing();storeVis();hideS1();stRelabel()};
+
+/* Deterministic clothing sections: rebuilt from the Store 2 staging groups on every pass,
+   so a card can never appear twice and a section always matches the cards inside it. */
+function rebuildClothing(){
+  try{
+    var grid=document.getElementById("grid"); if(!grid)return;
+    var stage=document.getElementById("s3stage"); if(!stage)return;
+    var groups={tops:stage.querySelectorAll('[data-g="tops"] .pc'),tees:stage.querySelectorAll('[data-g="tees"] .pc'),pants:stage.querySelectorAll('[data-g="pants"] .pc')};
+    if(!groups.tops.length&&!groups.tees.length&&!groups.pants.length)return;
+    ["cat-hoodies","cat-sweatshirts","cat-sweatpants","cat-tees"].forEach(function(id){var e=document.getElementById(id);if(e)e.remove()});
+    var defs=[["tops","Hoodies & Pullovers","هوديز وبلوفرات"],["tees","T-shirts","تيشيرتات"],["pants","Pants","بناطيل"]];
+    var anchor=document.getElementById("s2sec");
+    defs.forEach(function(d){
+      var cards=groups[d[0]]; if(!cards.length)return;
+      var sec=document.createElement("div"); sec.className="csec"; sec.id="cat-"+d[0];
+      sec.innerHTML='<div class="csh"><h3>'+jp2(d[1],d[2])+'</h3><span></span></div><div class="grid"></div>';
+      var g=sec.querySelector(".grid");
+      Array.prototype.forEach.call(cards,function(c){var k=c.cloneNode(true);k.classList.add("mclone");g.appendChild(k)});
+      var n=g.querySelectorAll(".pc").length;
+      sec.querySelector(".csh span").innerHTML=n+" "+jp(n>1?"items":"item",(n>10||n==1)?"قطعة":"قطع");
+      if(anchor&&anchor.parentNode===grid)grid.insertBefore(sec,anchor);else grid.appendChild(sec);
+    });
+  }catch(e){}
+}
+window.__mergeC=()=>{rebuildClothing();storeVis();hideS1();stRelabel()};
 let mg=false;
 
-mergeClothing();storeVis();hideS1();stRelabel();
-setTimeout(stRelabel,300);setTimeout(stRelabel,1500);
+rebuildClothing();storeVis();hideS1();stRelabel();
+setTimeout(stRelabel,300);setTimeout(stRelabel,1500);setTimeout(function(){if(window.__mergeC)window.__mergeC()},300);setTimeout(function(){if(window.__mergeC)window.__mergeC()},1200);
 document.addEventListener("click",e=>{const c=e.target.closest("[data-s3]");if(c)openS3(+c.dataset.s3)});
 })();
 </script>

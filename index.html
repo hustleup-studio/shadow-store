@@ -974,20 +974,39 @@ function rebuildClothing(){
   var stage=document.getElementById("s3stage"); if(!stage)return;
   var tops=stage.querySelectorAll('[data-g="tops"] .pc'), tees=stage.querySelectorAll('[data-g="tees"] .pc'), pants=stage.querySelectorAll('[data-g="pants"] .pc');
   if(!tops.length&&!tees.length&&!pants.length)return;
+  var cloth={};
+  [tops,tees,pants].forEach(function(list){Array.prototype.forEach.call(list,function(c){var b=c.querySelector("b");var nm=b?b.innerText.split("\n")[0]:"";if(nm)cloth[nm]=1;});});
   ["cat-hoodies","cat-sweatshirts","cat-sweatpants","cat-tees","cat-pants"].forEach(function(id){var e=document.getElementById(id);if(e)e.remove()});
   var defs=[["cat-hoodies","Hoodies & Pullovers","\u0647\u0648\u062f\u064a\u0632 \u0648\u0628\u0644\u0648\u0641\u0631\u0627\u062a",tops],
             ["cat-tees","T-shirts","\u062a\u064a\u0634\u064a\u0631\u062a\u0627\u062a",tees],
             ["cat-pants","Pants","\u0628\u0646\u0627\u0637\u064a\u0644",pants]];
-  var anchor=document.getElementById("s2sec"); var used={};
+  var anchor=document.getElementById("s2sec");
+  var used={};
   defs.forEach(function(d){
     var cards=d[3]; if(!cards.length)return;
     var sec=document.createElement("div"); sec.className="csec"; sec.id=d[0];
     sec.innerHTML='<div class="csh"><h3><i class="le">'+d[1]+'</i><i class="la">'+d[2]+'</i></h3><span></span></div><div class="grid"></div>';
     var g=sec.querySelector(".grid");
-    Array.prototype.forEach.call(cards,function(c){var b=c.querySelector("b");var nm=b?b.innerText.split("\n")[0]:"";if(nm&&used[nm])return;if(nm)used[nm]=1;var k=c.cloneNode(true);k.classList.add("mclone");g.appendChild(k)});
-    var n=g.querySelectorAll(".pc").length;
-    sec.querySelector(".csh span").innerHTML=n+' <i class="le">items</i><i class="la">\u0642\u0637\u0639\u0629</i>';
+    Array.prototype.forEach.call(cards,function(c){
+      var b=c.querySelector("b");var nm=b?b.innerText.split("\n")[0]:"";
+      if(nm&&used[nm])return; if(nm)used[nm]=1;
+      var k=c.cloneNode(true);k.classList.add("mclone");g.appendChild(k);
+    });
     if(anchor&&anchor.parentNode===grid)grid.insertBefore(sec,anchor);else grid.appendChild(sec);
+  });
+  /* the source grids stay on screen, so drop every clothing card that is not one of our clones */
+  Array.prototype.slice.call(grid.querySelectorAll(".pc")).forEach(function(c){
+    if(c.classList.contains("mclone"))return;
+    var b=c.querySelector("b"); var nm=b?b.innerText.split("\n")[0]:"";
+    if(nm&&cloth[nm])c.remove();
+  });
+  /* counts come from the cards that are actually left in each section */
+  Array.prototype.slice.call(grid.querySelectorAll(".csec")).forEach(function(sec){
+    var g=sec.querySelector(".grid"), sp=sec.querySelector(".csh span");
+    if(!g||!sp)return;
+    var n=g.querySelectorAll(".pc").length;
+    sp.innerHTML=n+' <i class="le">items</i><i class="la">\u0642\u0637\u0639\u0629</i>';
+    sec.style.display=n?"":"none";
   });
 }
 window.__mergeC=()=>{rebuildClothing();storeVis();hideS1();stRelabel()};

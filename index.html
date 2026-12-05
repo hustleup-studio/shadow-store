@@ -470,7 +470,7 @@ body.light{--st1:#a16207;--st2:#047857;--st3:#1d4ed8}
 <div class="mq"><div id="mq"></div></div>
 
 <section id="shop"><div class="wrap"><div class="sh rv"><div><span class="tag"><i class="le">The collection</i><i class="la">المجموعة</i></span><h2 data-copy="shoph"><i class="le">Essentials, elevated.</i><i class="la">أساسيات بمستوى أعلى</i></h2></div><p data-copy="shopp">T-shirts, pants, watches, caps and sneakers. Cut oversized, clean lines.</p></div>
-<div class="filters rv" id="flt"></div><div class="csh" id="cat-clothing"><h3><i class="le">Clothing</i><i class="la">الملابس</i></h3></div><div class="grid" id="grid"></div><div id="s3stage" style="display:none"></div><div class="csec" id="s2sec"><div class="csh"><h3><i class="le">Shoes</i><i class="la">أحذية</i></h3><span><i class="le">Store 2</i><i class="la">ستور 2</i></span></div><div class="grid" id="s2grid"></div></div><div class="csec" id="s3acc"><div class="csh"><h3><i class="le">Accessories</i><i class="la">اكسسوارات</i></h3></div><div class="grid" id="s3accgrid"></div></div><div class="csec" id="s3perf"><div class="csh"><h3><i class="le">Perfumes</i><i class="la">بارفان</i></h3></div><div class="grid" id="s3perfgrid"></div></div></div></section>
+<div class="filters rv" id="flt"></div><div class="csh" id="cat-clothing"><h3><i class="le">Clothing</i><i class="la">الملابس</i></h3></div><div class="grid" id="grid"></div><div id="s3stage" style="display:none"></div><div class="csec" id="s2sec"><div class="csh"><h3><i class="le">Shoes</i><i class="la">أحذية</i></h3><span data-stn="2"><i class="le">Store 2</i><i class="la">ستور 2</i></span></div><div class="grid" id="s2grid"></div></div><div class="csec" id="s3acc"><div class="csh"><h3><i class="le">Accessories</i><i class="la">اكسسوارات</i></h3></div><div class="grid" id="s3accgrid"></div></div><div class="csec" id="s3perf"><div class="csh"><h3><i class="le">Perfumes</i><i class="la">بارفان</i></h3></div><div class="grid" id="s3perfgrid"></div></div></div></section>
 
 
 
@@ -546,7 +546,7 @@ $("#tg").onclick=()=>{dark=!dark;theme()};theme();$("#lng").onclick=()=>setLang(
 $("#mq").innerHTML=("<span>SHADOW STORE</span><span>◆</span><span>HOODIES</span><span>◆</span><span>SWEATSHIRTS</span><span>◆</span><span>SWEATPANTS</span><span>◆</span>").repeat(6);
 /* shop */
 function shop(){if(window.stHidden&&window.stHidden(window.__slf))window.__slf=null;const cats=[...CATS,...new Set(items.map(p=>p.cat).filter(c=>!CATS.includes(c)))];
-$("#flt").innerHTML=[["Clothing","الملابس","cat-clothing"],["Shoes","أحذية","s2sec"],["Accessories","اكسسوارات","s3acc"],["Perfumes","بارفان","s3perf"]].map(c=>`<button class="chip" data-t="${c[2]}"><i class="le">${c[0]}</i><i class="la">${c[1]}</i></button>`).join("")+[["1","Store 1","ستور 1"],["2","Store 2","ستور 2"],["3","Store 3","ستور 3"]].filter(s=>!(window.stHidden&&window.stHidden(s[0]))).map(s=>`<button class="chip${window.__slf==s[0]?" on":""}" data-store="${s[0]}"><i class="le">${s[1]}</i><i class="la">${s[2]}</i></button>`).join("")+'<select id="srtx" class="srt"><option value="f">'+jp("Featured","الأحدث")+'</option><option value="pa">'+jp("Price: low to high","من الأقل للأعلى")+'</option><option value="pd">'+jp("Price: high to low","من الأعلى للأقل")+'</option></select>';$("#srtx").value=SORTV;$("#srtx").onchange=e=>{SORTV=e.target.value;shop()};
+$("#flt").innerHTML=[["Clothing","الملابس","cat-clothing"],["Shoes","أحذية","s2sec"],["Accessories","اكسسوارات","s3acc"],["Perfumes","بارفان","s3perf"]].map(c=>`<button class="chip" data-t="${c[2]}"><i class="le">${c[0]}</i><i class="la">${c[1]}</i></button>`).join("")+[["1","Store 1","ستور 1"],["2","Store 2","ستور 2"],["3","Store 3","ستور 3"]].filter(s=>!(window.stHidden&&window.stHidden(s[0]))).map(s=>{const SL=window.stNum?window.stNum(s[0]):s[0];return `<button class="chip${window.__slf==s[0]?" on":""}" data-store="${s[0]}"><i class="le">Store ${SL}</i><i class="la">ستور ${SL}</i></button>`}).join("")+'<select id="srtx" class="srt"><option value="f">'+jp("Featured","الأحدث")+'</option><option value="pa">'+jp("Price: low to high","من الأقل للأعلى")+'</option><option value="pd">'+jp("Price: high to low","من الأعلى للأقل")+'</option></select>';$("#srtx").value=SORTV;$("#srtx").onchange=e=>{SORTV=e.target.value;shop()};
 $$("#flt .chip").forEach(b=>b.onclick=()=>{
 if(b.dataset.store){window.__slf=(window.__slf==b.dataset.store?null:b.dataset.store);shop();return}
 if(window.__slf){window.__slf=null;shop()}
@@ -858,7 +858,7 @@ return dscHtml([d[0],l2e],[d[1],l2a])}
 function openS2(i){const p=S2[i];if(!p)return;let ci=0,si=-1,mode="img";
 const m=document.getElementById("md");
 const allSizes=[...new Set([].concat(...p.c.map(c=>c.sizes)))].sort((a,b)=>a-b);
-m.innerHTML=`<button class="ib x" data-close2>✕</button><div class="mdsc"><div class="mg"><div class="tilt"><div class="thstrip" id="ths"><span id="thp" style="display:contents"></span></div><div class="ti" id="ti"></div></div><div class="mi"><span class="tag"><i class="le">Store 2</i><i class="la">ستور 2</i></span><h2>${s2n(p).replace(" | ","<br>")}</h2>${s2dsc(p)}<small style="color:var(--mut)"><i class="le">Colour</i><i class="la">اللون</i></small><div class="sz" id="s2cols">${p.c.map((c,j)=>`<button type="button" class="${j==0?"on":""}" data-c="${j}"><i class="le">${c.en}</i><i class="la">${c.ar}</i></button>`).join("")}</div><small style="color:var(--mut)"><i class="le">Size</i><i class="la">المقاس</i></small><div class="sz" id="s2szs">${allSizes.map(s=>`<button type="button" data-s="${s}">${s}</button>`).join("")}</div>${p.mto?`<small style="color:var(--mut)"><i class="le">Made to order</i><i class="la">حسب الطلب</i></small>`:""}<div class="pr">${p.p}</div>${p.v?`<button class="btn" style="width:100%;justify-content:center;margin-top:8px" id="s2vid">▶ <i class="le">Watch the video</i><i class="la">شاهد الفيديو</i></button>`:""}<button class="btn wapp" style="width:100%;justify-content:center;margin-top:12px" id="s2wa"><i class="le">Order on WhatsApp</i><i class="la">اطلب على واتساب</i></button></div></div></div>`;
+m.innerHTML=`<button class="ib x" data-close2>✕</button><div class="mdsc"><div class="mg"><div class="tilt"><div class="thstrip" id="ths"><span id="thp" style="display:contents"></span></div><div class="ti" id="ti"></div></div><div class="mi"><span class="tag"><i class="le">Store ${stNum(2)}</i><i class="la">ستور ${stNum(2)}</i></span><h2>${s2n(p).replace(" | ","<br>")}</h2>${s2dsc(p)}<small style="color:var(--mut)"><i class="le">Colour</i><i class="la">اللون</i></small><div class="sz" id="s2cols">${p.c.map((c,j)=>`<button type="button" class="${j==0?"on":""}" data-c="${j}"><i class="le">${c.en}</i><i class="la">${c.ar}</i></button>`).join("")}</div><small style="color:var(--mut)"><i class="le">Size</i><i class="la">المقاس</i></small><div class="sz" id="s2szs">${allSizes.map(s=>`<button type="button" data-s="${s}">${s}</button>`).join("")}</div>${p.mto?`<small style="color:var(--mut)"><i class="le">Made to order</i><i class="la">حسب الطلب</i></small>`:""}<div class="pr">${p.p}</div>${p.v?`<button class="btn" style="width:100%;justify-content:center;margin-top:8px" id="s2vid">▶ <i class="le">Watch the video</i><i class="la">شاهد الفيديو</i></button>`:""}<button class="btn wapp" style="width:100%;justify-content:center;margin-top:12px" id="s2wa"><i class="le">Order on WhatsApp</i><i class="la">اطلب على واتساب</i></button></div></div></div>`;
 const ti=m.querySelector("#ti");
 const show=()=>{if(mode=="vid"&&p.v){ti.innerHTML=`<video class="s2v" src="${p.v}" controls playsinline preload="metadata"></video>`}else{ti.innerHTML=`<img class="s2i" src="${p.c[ci].img}" alt="${p.n}"><div class="gl"></div>`}};
 const refresh=()=>{const c=p.c[ci];
@@ -891,6 +891,13 @@ g.addEventListener("click",e=>{const c=e.target.closest("[data-s2]");if(c)openS2
 /* temporary: stores hidden from customers (sold out). Restore: set STHIDE=[] and redeploy. */
 var STHIDE=["1"];
 function stHidden(s){return !!s&&STHIDE.indexOf(String(s))>=0&&!document.body.classList.contains("editing")}
+/* temporary display numbers: real store -> number shown to customers. Restore: set STLABEL to {"1":"1","2":"2","3":"3"} */
+var STLABEL={"1":"1","2":"1","3":"2"};
+function stLabel(n){var v=STLABEL[String(n)];return v||String(n)}
+function stNum(n){return document.body.classList.contains("editing")?String(n):stLabel(n)}
+function stRelabel(){document.querySelectorAll(".pc").forEach(function(c){var n=c.hasAttribute("data-s3")?"3":(c.hasAttribute("data-s2")?"2":"1");var s=c.querySelector(".stl");if(!s)return;var L=stNum(n);s.innerHTML='<i class="le">Store '+L+'</i><i class="la">ستور '+L+'</i>'});
+document.querySelectorAll("[data-stn]").forEach(function(el){var L=stNum(el.getAttribute("data-stn"));el.innerHTML='<i class="le">Store '+L+'</i><i class="la">ستور '+L+'</i>'})}
+window.__stRelabel=stRelabel;
 const S3=[
 {en:"Khamrah by Lattafa Perfume (Unisex)",ar:"برفان خمرة من لطافة (يونيسكس)",p:"LE 850.00",imgs:["assets/pr001-01.webp","assets/pr001-02.webp"]},
 {en:"Terroni Perfume (Unisex)",ar:"برفان Terroni (يونيسكس)",p:"LE 850.00",imgs:["assets/pr004-01.webp","assets/pr004-02.webp"]},
@@ -907,7 +914,7 @@ const S3=[
 ];
 function openS3(i){const p=S3[i];if(!p)return;let ii=0,ci=p.cols?0:-1;
 const m=document.getElementById("md");
-m.innerHTML=`<button class="ib x" data-close2>✕</button><div class="mdsc"><div class="mg"><div class="tilt"><div class="thstrip" id="ths"><span id="thp" style="display:contents"></span></div><div class="ti" id="ti"></div></div><div class="mi"><span class="tag"><i class="le">Store 3</i><i class="la">ستور 3</i></span><h2>${s3n(p).replace(" | ","<br>")}</h2>${dscHtml(DSC3[S3.indexOf(p)][0],DSC3[S3.indexOf(p)][1])}${p.cols?`<small style="color:var(--mut)"><i class="le">Colour</i><i class="la">اللون</i></small><div class="sz" id="s3cols">${p.cols.map((c,j)=>`<button type="button" class="${j==0?"on":""}" data-c="${j}"><i class="le">${c[0]}</i><i class="la">${c[1]}</i></button>`).join("")}</div>`:""}<div class="pr">${p.p}</div><button class="btn wapp" style="width:100%;justify-content:center;margin-top:12px" id="s3wa"><i class="le">Order on WhatsApp</i><i class="la">اطلب على واتساب</i></button></div></div></div>`;
+m.innerHTML=`<button class="ib x" data-close2>✕</button><div class="mdsc"><div class="mg"><div class="tilt"><div class="thstrip" id="ths"><span id="thp" style="display:contents"></span></div><div class="ti" id="ti"></div></div><div class="mi"><span class="tag"><i class="le">Store ${stNum(3)}</i><i class="la">ستور ${stNum(3)}</i></span><h2>${s3n(p).replace(" | ","<br>")}</h2>${dscHtml(DSC3[S3.indexOf(p)][0],DSC3[S3.indexOf(p)][1])}${p.cols?`<small style="color:var(--mut)"><i class="le">Colour</i><i class="la">اللون</i></small><div class="sz" id="s3cols">${p.cols.map((c,j)=>`<button type="button" class="${j==0?"on":""}" data-c="${j}"><i class="le">${c[0]}</i><i class="la">${c[1]}</i></button>`).join("")}</div>`:""}<div class="pr">${p.p}</div><button class="btn wapp" style="width:100%;justify-content:center;margin-top:12px" id="s3wa"><i class="le">Order on WhatsApp</i><i class="la">اطلب على واتساب</i></button></div></div></div>`;
 const ti=m.querySelector("#ti");
 const show=()=>{ti.innerHTML=`<img class="s2i" src="${p.imgs[ii]}" alt="${s3n(p)}"><div class="gl"></div>`};
 const refresh=()=>{if(p.cols)m.querySelectorAll("#s3cols [data-c]").forEach(b=>b.classList.toggle("on",+b.dataset.c==ci));
@@ -955,10 +962,11 @@ const t=document.getElementById("cat-tees");if(t)t.style.display=(f=="1")?"none"
 function hideS1(){if(!stHidden("1"))return;
 document.querySelectorAll("#grid .pc").forEach(c=>{if(!c.hasAttribute("data-s3"))c.style.display="none"});
 document.querySelectorAll("#grid .csec").forEach(sec=>{const g=sec.querySelector(".grid"),sp=sec.querySelector(".csh span");if(!g||!sp)return;const n=[...g.querySelectorAll(".pc")].filter(c=>c.style.display!="none").length;if(n){sec.style.display="";sp.innerHTML=`<i class="le">${n} items</i><i class="la">${n} قطعة</i>`}else{sec.style.display="none"}})}
-window.__mergeC=()=>{mergeClothing();storeVis();hideS1()};
+window.__mergeC=()=>{mergeClothing();storeVis();hideS1();stRelabel()};
 let mg=false;
-new MutationObserver(()=>{if(mg)return;mg=true;try{mergeClothing();storeVis();hideS1()}finally{mg=false}}).observe(document.getElementById("grid"),{childList:true});
-mergeClothing();storeVis();hideS1();
+new MutationObserver(()=>{if(mg)return;mg=true;try{mergeClothing();storeVis();hideS1();stRelabel()}finally{mg=false}}).observe(document.getElementById("grid"),{childList:true});
+mergeClothing();storeVis();hideS1();stRelabel();
+setTimeout(stRelabel,300);setTimeout(stRelabel,1500);
 document.addEventListener("click",e=>{const c=e.target.closest("[data-s3]");if(c)openS3(+c.dataset.s3)});
 })();
 </script>
